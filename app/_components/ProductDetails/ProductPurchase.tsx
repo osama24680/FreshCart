@@ -9,17 +9,19 @@ import {
   ShoppingCart,
   Zap,
 } from "lucide-react";
+import { AddButton } from "../AddButton";
 
 interface IProps {
   title: string;
   unitPrice: number;
   stock: number;
+  productId: string;
 }
 
 const stepClass =
   "flex size-11 items-center justify-center text-gray-600 transition hover:bg-gray-100 hover:text-primary-600 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-gray-600";
 
-const ProductPurchase = ({ title, unitPrice, stock }: IProps) => {
+const ProductPurchase = ({ title, unitPrice, stock, productId }: IProps) => {
   const inStock = stock > 0;
   const [quantity, setQuantity] = useState(1);
   const [shared, setShared] = useState(false);
@@ -102,14 +104,18 @@ const ProductPurchase = ({ title, unitPrice, stock }: IProps) => {
 
       {/* TODO: connect cart, buy now and wishlist once auth and context exist */}
       <div className="mb-3 flex flex-col gap-3 sm:flex-row">
-        <button
+        <AddButton
           type="button"
           disabled={!inStock}
+          title="Buy Now"
+          ariaLabel=""
+          productId={productId}
+          quantity={quantity}
           className="group flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary-600 px-6 py-3.5 font-medium text-white shadow-lg shadow-primary-600/25 transition-all hover:-translate-y-0.5 hover:bg-primary-700 hover:shadow-xl hover:shadow-primary-600/30 active:scale-[0.98] disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:shadow-none"
         >
           <ShoppingCart className="size-5 transition-transform group-hover:-rotate-12" />
           Add to Cart
-        </button>
+        </AddButton>
         <button
           type="button"
           disabled={!inStock}

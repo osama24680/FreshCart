@@ -9,7 +9,7 @@ export async function proxy(request: NextRequest) {
 
   const token = await getToken({
     req: request,
-    secret: process.env.NEXTAUTH_SECRET,
+    secret: process.env.Next_AUTH_SECRET,
     secureCookie: process.env.NODE_ENV === "production",
   });
   const isLoggedIn = Boolean(token?.apiToken);

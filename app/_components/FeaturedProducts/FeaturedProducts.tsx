@@ -7,6 +7,7 @@ import Loading from "../Loading/Loading";
 import Rating from "../Rating/Rating";
 import Reveal from "../Reveal/Reveal";
 import SectionHeading from "../SectionHeading/SectionHeading";
+import { AddButton } from "../AddButton";
 
 const actionClass =
   "flex size-7 items-center justify-center rounded-full bg-white text-gray-600 sm:size-8 shadow-sm transition-all duration-200 hover:scale-110";
@@ -116,14 +117,15 @@ async function RenderFeaturedProducts() {
                         )}
                       </div>
 
-                      <button
+                      <AddButton
                         type="button"
                         title="Add to cart"
-                        aria-label={`Add ${product.title} to cart`}
+                        ariaLabel={`Add ${product.title} to cart`}
                         className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-600 sm:size-10 text-white shadow-sm transition-all duration-300 hover:rotate-90 hover:bg-primary-700 hover:shadow-lg hover:shadow-primary-600/30"
+                        productId={product._id}
                       >
                         <Plus className="size-4" />
-                      </button>
+                      </AddButton>
                     </div>
                   </div>
                 </article>

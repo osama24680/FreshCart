@@ -187,6 +187,7 @@ const RenderDesign = async ({ params }: IProps) => {
               title={product.title}
               unitPrice={unitPrice}
               stock={stock}
+              productId={id}
             />
 
             <div className="grid grid-cols-1 gap-4 border-t border-gray-100 pt-6 sm:grid-cols-3">
