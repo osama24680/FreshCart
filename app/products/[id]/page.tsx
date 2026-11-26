@@ -15,6 +15,7 @@ import ProductGallery from "@/app/_components/ProductDetails/ProductGallery";
 import ProductPurchase from "@/app/_components/ProductDetails/ProductPurchase";
 import ProductTabs from "@/app/_components/ProductDetails/ProductTabs";
 import Rating from "@/app/_components/Rating/Rating";
+import SimilarProducts from "@/app/_components/ProductDetails/SimilarProducts";
 
 interface IProps {
   params: Promise<{ id: string }>;
@@ -211,6 +212,9 @@ const RenderDesign = async ({ params }: IProps) => {
 
       <section className="container mx-auto px-4 pb-10">
         <ProductTabs product={product} />
+      </section>
+      <section>
+        <SimilarProducts productId={id} />
       </section>
     </main>
   );

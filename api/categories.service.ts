@@ -1,7 +1,12 @@
 import "./setupNetwork";
 import { cacheLife } from "next/cache";
-import { categoryData } from "../interfaces/index";
+import { categoryData, IProductDetails } from "../interfaces/index";
 import { baseURL } from "./constants";
+import fetchProductDetails from "./productDetails.service";
+
+interface IProps {
+  productId: string;
+}
 
 const fetchCategories = async (): Promise<categoryData[]> => {
   "use cache";
@@ -20,6 +25,19 @@ const getCategoriesService = async (): Promise<categoryData[]> => {
   } catch {
     return [];
   }
+};
+
+export const fetchCategoriesOfProduct = async (
+  productId: string,
+): Promise<IProductDetails[]> => {
+  const productDetails = await fetchProductDetails(productId);
+  const categoryId = productDetails?.category._id;
+  const res = await fetch(
+    `${baseURL}/api/v1/products?category[in]=${categoryId}`,
+  );
+  if (!res.ok) throw new Error(` request failed: ${res.status}`);
+  const data = await res.json();
+  return data.data;
 };
 
 export default getCategoriesService;
