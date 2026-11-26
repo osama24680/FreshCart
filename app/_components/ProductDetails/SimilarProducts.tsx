@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { fetchCategoriesOfProduct } from "@/api/categories.service";
+import { getProductsByCategory } from "@/api/products.service";
 import {
   Carousel,
   CarouselContent,
@@ -20,7 +20,7 @@ const arrowClass =
   "static size-10 translate-y-0 border-gray-200 bg-white text-gray-700 shadow-sm transition-all hover:border-primary-600 hover:bg-primary-600 hover:text-white disabled:opacity-40";
 
 const RenderDesign = async ({ productId }: IProps) => {
-  const products = await fetchCategoriesOfProduct(productId);
+  const products = await getProductsByCategory({ productId });
   const similar = products.filter((product) => product._id !== productId);
   if (!similar.length) return null;
 

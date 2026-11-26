@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Eye, GitCompareArrows, Heart, Plus } from "lucide-react";
-import getProductsService from "@/api/products.service";
+import getFeaturedProducts from "@/api/products.service";
 import Loading from "../Loading/Loading";
 import Rating from "../Rating/Rating";
 import Reveal from "../Reveal/Reveal";
@@ -13,7 +13,7 @@ const actionClass =
   "flex size-7 items-center justify-center rounded-full bg-white text-gray-600 sm:size-8 shadow-sm transition-all duration-200 hover:scale-110";
 
 async function RenderFeaturedProducts() {
-  const products = await getProductsService();
+  const products = await getFeaturedProducts();
   if (!products?.length) return null;
 
   return (

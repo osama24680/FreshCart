@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import getProductCountsService from "@/api/getProductCounts.service";
+import getProductCountsByCategory from "@/api/getProductCounts.service";
 import { productCounts } from "@/types";
 import { navCategories } from "./navLinks";
 
@@ -34,7 +34,7 @@ const MenuItems = ({ counts }: { counts: productCounts | null }) => {
 };
 
 const MenuItemsWithCounts = async () => {
-  const counts = await getProductCountsService();
+  const counts = await getProductCountsByCategory();
   return <MenuItems counts={counts} />;
 };
 

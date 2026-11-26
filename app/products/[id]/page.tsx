@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   Truck,
 } from "lucide-react";
-import fetchProductDetails from "@/api/productDetails.service";
+import getProductDetails from "@/api/productDetails.service";
 import Loading from "@/app/_components/Loading/Loading";
 import ProductGallery from "@/app/_components/ProductDetails/ProductGallery";
 import ProductPurchase from "@/app/_components/ProductDetails/ProductPurchase";
@@ -41,13 +41,13 @@ const parseSpecs = (description: string) => {
 
 export async function generateMetadata({ params }: IProps): Promise<Metadata> {
   const { id } = await params;
-  const product = await fetchProductDetails(id);
+  const product = await getProductDetails(id);
   return { title: `${product?.title ?? "Product Not Found"} | FreshCart` };
 }
 
 const RenderDesign = async ({ params }: IProps) => {
   const { id } = await params;
-  const product = await fetchProductDetails(id);
+  const product = await getProductDetails(id);
   if (!product) notFound();
 
   const { price, priceAfterDiscount: salePrice, quantity: stock } = product;

@@ -4,7 +4,7 @@ import { IProductDetails } from "../interfaces/index";
 import { baseURL } from "./constants";
 
 // null means the product doesn't exist (the API sends 400 for a malformed id)
-const fetchProductDetails = async (
+const getProductDetails = async (
   id: string,
 ): Promise<IProductDetails | null> => {
   "use cache";
@@ -17,4 +17,4 @@ const fetchProductDetails = async (
   return data.data;
 };
 
-export default fetchProductDetails;
+export default getProductDetails;

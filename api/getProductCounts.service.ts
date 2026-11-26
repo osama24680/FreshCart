@@ -3,7 +3,7 @@ import { cacheLife } from "next/cache";
 import { productCounts } from "@/types";
 import { baseURL } from "./constants";
 
-const fetchProductCounts = async (): Promise<productCounts> => {
+const fetchProductCountsByCategory = async (): Promise<productCounts> => {
   "use cache";
   cacheLife("hours");
 
@@ -29,12 +29,12 @@ const fetchProductCounts = async (): Promise<productCounts> => {
   return counts;
 };
 
-const getProductCountsService = async (): Promise<productCounts | null> => {
+const getProductCountsByCategory = async (): Promise<productCounts | null> => {
   try {
-    return await fetchProductCounts();
+    return await fetchProductCountsByCategory();
   } catch {
     return null;
   }
 };
 
-export default getProductCountsService;
+export default getProductCountsByCategory;

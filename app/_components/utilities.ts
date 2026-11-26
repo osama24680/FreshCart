@@ -1,7 +1,7 @@
 import { decode } from "next-auth/jwt";
 import { cookies } from "next/headers";
 
-export async function get_Token(): Promise<string> {
+export async function getApiToken(): Promise<string> {
   const cookie = await cookies();
   const myToken = cookie.get("next-auth.session-token")?.value;
   const originalToken = await decode({

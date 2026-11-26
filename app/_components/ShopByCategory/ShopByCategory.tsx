@@ -3,15 +3,15 @@ import Link from "next/link";
 import { Clock } from "lucide-react";
 import Reveal from "../Reveal/Reveal";
 import SectionHeading from "../SectionHeading/SectionHeading";
-import getCategoriesService from "@/api/categories.service";
-import getProductCountsService from "@/api/getProductCounts.service";
+import getCategories from "@/api/categories.service";
+import getProductCountsByCategory from "@/api/getProductCounts.service";
 import { Suspense } from "react";
 import Loading from "../Loading/Loading";
 
 const RenderDesign = async () => {
   const [categories, counts] = await Promise.all([
-    getCategoriesService(),
-    getProductCountsService(),
+    getCategories(),
+    getProductCountsByCategory(),
   ]);
   return (
     <section id="categories" className="py-10">

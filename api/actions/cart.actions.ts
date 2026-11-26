@@ -1,9 +1,9 @@
 "use server";
 import { baseURL } from "../constants";
-import { get_Token } from "@/app/_components/utilities";
+import { getApiToken } from "@/app/_components/utilities";
 
-export async function addToCart(productId: string) {
-  const token = await get_Token();
+export async function addProductToCart(productId: string) {
+  const token = await getApiToken();
   const response = await fetch(`${baseURL}/api/v1/cart`, {
     method: "POST",
     headers: {
@@ -15,8 +15,8 @@ export async function addToCart(productId: string) {
   const data = await response.json();
   return { ok: response.ok, message: data.message as string };
 }
-export async function addToCartWithAmount(quantity: number, productId: string) {
-  const token = await get_Token();
+export async function updateCartItemQuantity(quantity: number, productId: string) {
+  const token = await getApiToken();
   const response = await fetch(`${baseURL}/api/v1/cart/${productId}`, {
     method: "PUT",
     headers: {

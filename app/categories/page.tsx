@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Apple, Carrot, Clock, Layers, Sprout } from "lucide-react";
-import getCategoriesService from "@/api/categories.service";
-import getProductCountsService from "@/api/getProductCounts.service";
+import getCategories from "@/api/categories.service";
+import getProductCountsByCategory from "@/api/getProductCounts.service";
 import Loading from "../_components/Loading/Loading";
 import Reveal from "../_components/Reveal/Reveal";
 
@@ -18,8 +18,8 @@ const imageSizes =
 
 const CategoriesGrid = async () => {
   const [categories, counts] = await Promise.all([
-    getCategoriesService(),
-    getProductCountsService(),
+    getCategories(),
+    getProductCountsByCategory(),
   ]);
 
   if (!categories?.length) {
