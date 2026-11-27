@@ -1,19 +1,25 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Eye, GitCompareArrows, Heart, Plus } from "lucide-react";
+import { Eye, GitCompareArrows, Plus } from "lucide-react";
 import getFeaturedProducts from "@/api/products.service";
 import Loading from "../Loading/Loading";
 import Rating from "../Rating/Rating";
 import Reveal from "../Reveal/Reveal";
 import SectionHeading from "../SectionHeading/SectionHeading";
-import { AddButton } from "../AddButton";
+import { AddButton } from "../AddButtonCart";
+import { AddButtonWishlist } from "../AddButtonWishlist";
+import { getWishlistIds } from "@/api/actions/wishlist.actions";
 
 const actionClass =
   "flex size-7 items-center justify-center rounded-full bg-white text-gray-600 sm:size-8 shadow-sm transition-all duration-200 hover:scale-110";
 
 async function RenderFeaturedProducts() {
-  const products = await getFeaturedProducts();
+  // Both at the same time; one wishlist request for all the cards
+  const [products, wishlistIds] = await Promise.all([
+    getFeaturedProducts(),
+    getWishlistIds(),
+  ]);
   if (!products?.length) return null;
 
   return (
@@ -57,14 +63,14 @@ async function RenderFeaturedProducts() {
 
                     {/* Slide in on hover for mouse users, always visible on touch */}
                     <div className="absolute top-2 right-2 flex flex-col gap-1.5 transition-all sm:top-3 sm:right-3 sm:gap-2 duration-300 pointer-fine:translate-x-3 pointer-fine:opacity-0 pointer-fine:group-focus-within:translate-x-0 pointer-fine:group-focus-within:opacity-100 pointer-fine:group-hover:translate-x-0 pointer-fine:group-hover:opacity-100">
-                      <button
+                      <AddButtonWishlist
                         type="button"
                         title="Add to wishlist"
-                        aria-label={`Add ${product.title} to wishlist`}
+                        itemId={product._id}
+                        initialInWishlist={wishlistIds.includes(product._id)}
+                        ariaLabel={`Add ${product.title} to wishlist`}
                         className={`${actionClass} hover:text-red-500 [&:hover>svg]:fill-current`}
-                      >
-                        <Heart className="size-4" />
-                      </button>
+                      />
                       <button
                         type="button"
                         title="Compare"

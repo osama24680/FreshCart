@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Eye, GitCompareArrows, Heart, Plus } from "lucide-react";
 import { IProduct } from "@/interfaces";
 import Rating from "../Rating/Rating";
-import { AddButton } from "../AddButton";
+import { AddButton } from "../AddButtonCart";
 
 const actionClass =
   "flex size-7 items-center justify-center rounded-full bg-white text-gray-600 shadow-sm transition-all duration-200 hover:scale-110 sm:size-8";

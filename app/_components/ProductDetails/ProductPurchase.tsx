@@ -2,26 +2,33 @@
 import { useState, type ChangeEvent } from "react";
 import {
   Check,
-  Heart,
   Minus,
   Plus,
   Share2,
   ShoppingCart,
   Zap,
 } from "lucide-react";
-import { AddButton } from "../AddButton";
+import { AddButton } from "../AddButtonCart";
+import { AddButtonWishlist } from "../AddButtonWishlist";
 
 interface IProps {
   title: string;
   unitPrice: number;
   stock: number;
   productId: string;
+  initialInWishlist?: boolean;
 }
 
 const stepClass =
   "flex size-11 items-center justify-center text-gray-600 transition hover:bg-gray-100 hover:text-primary-600 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-gray-600";
 
-const ProductPurchase = ({ title, unitPrice, stock, productId }: IProps) => {
+const ProductPurchase = ({
+  title,
+  unitPrice,
+  stock,
+  productId,
+  initialInWishlist = false,
+}: IProps) => {
   const inStock = stock > 0;
   const [quantity, setQuantity] = useState(1);
   const [shared, setShared] = useState(false);
@@ -127,13 +134,16 @@ const ProductPurchase = ({ title, unitPrice, stock, productId }: IProps) => {
       </div>
 
       <div className="mb-6 flex gap-3">
-        <button
+        <AddButtonWishlist
           type="button"
-          className="group flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-primary-200 px-4 py-3 font-medium text-primary-700 transition hover:border-primary-400 hover:bg-primary-50"
-        >
-          <Heart className="size-5 transition-transform group-hover:scale-110 group-hover:fill-current" />
-          Add to Wishlist
-        </button>
+          title="Wishlist"
+          ariaLabel={`Add ${title} to wishlist`}
+          itemId={productId}
+          initialInWishlist={initialInWishlist}
+          label={{ add: "Add to Wishlist", added: "In Your Wishlist" }}
+          iconClassName="size-5 group-hover:scale-110 group-hover:fill-current"
+          className="group flex flex-1 items-center justify-center gap-2 rounded-xl border-2 border-primary-200 px-4 py-3 font-medium text-primary-700 transition hover:border-primary-400 hover:bg-primary-50 aria-pressed:border-red-200 aria-pressed:bg-red-50 aria-pressed:text-red-600 aria-pressed:hover:border-red-300"
+        />
         <button
           type="button"
           onClick={share}

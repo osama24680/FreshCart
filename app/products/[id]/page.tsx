@@ -13,6 +13,7 @@ import getProductDetails from "@/api/productDetails.service";
 import Loading from "@/app/_components/Loading/Loading";
 import ProductGallery from "@/app/_components/ProductDetails/ProductGallery";
 import ProductPurchase from "@/app/_components/ProductDetails/ProductPurchase";
+import { getWishlistIds } from "@/api/actions/wishlist.actions";
 import ProductTabs from "@/app/_components/ProductDetails/ProductTabs";
 import Rating from "@/app/_components/Rating/Rating";
 import SimilarProducts from "@/app/_components/ProductDetails/SimilarProducts";
@@ -47,7 +48,11 @@ export async function generateMetadata({ params }: IProps): Promise<Metadata> {
 
 const RenderDesign = async ({ params }: IProps) => {
   const { id } = await params;
-  const product = await getProductDetails(id);
+  // Both at the same time: the product, and the wishlist to fill in the heart
+  const [product, wishlistIds] = await Promise.all([
+    getProductDetails(id),
+    getWishlistIds(),
+  ]);
   if (!product) notFound();
 
   const { price, priceAfterDiscount: salePrice, quantity: stock } = product;
@@ -189,6 +194,7 @@ const RenderDesign = async ({ params }: IProps) => {
               unitPrice={unitPrice}
               stock={stock}
               productId={id}
+              initialInWishlist={wishlistIds.includes(id)}
             />
 
             <div className="grid grid-cols-1 gap-4 border-t border-gray-100 pt-6 sm:grid-cols-3">

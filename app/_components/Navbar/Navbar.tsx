@@ -6,6 +6,8 @@ import MobileMenu from "./MobileMenu";
 import { navLinks } from "./navLinks";
 import NavUser from "./NavUser";
 import SearchBar from "./SearchBar";
+import WishlistCount from "./WishlistCount";
+import { Suspense } from "react";
 
 const Navbar = () => {
   return (
@@ -14,7 +16,7 @@ const Navbar = () => {
           the mobile drawer's position:fixed inside the header's height. */}
       <span
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/80"
+        className="absolute inset-0 -z-10 bg-white/90 backdrop-blur-md supports-backdrop-filter:bg-white/80"
       />
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between gap-4 lg:h-18 lg:gap-8">
@@ -86,6 +88,10 @@ const Navbar = () => {
               className="group relative rounded-full p-2.5 transition-colors hover:bg-gray-100"
             >
               <Heart className="size-5 text-gray-500 transition-all group-hover:scale-110 group-hover:fill-red-500 group-hover:text-red-500" />
+              {/* fallback null: the heart shows right away, the number joins when ready */}
+              <Suspense fallback={null}>
+                <WishlistCount />
+              </Suspense>
             </Link>
             <Link
               href="/cart"
