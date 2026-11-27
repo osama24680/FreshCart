@@ -1,17 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import Form from "next/form";
-import {
-  ChevronDown,
-  Headset,
-  Heart,
-  Search,
-  ShoppingCart,
-} from "lucide-react";
+import { ChevronDown, Headset, Heart, ShoppingCart } from "lucide-react";
 import CategoryMenu from "./CategoryMenu";
 import MobileMenu from "./MobileMenu";
 import { navLinks } from "./navLinks";
 import NavUser from "./NavUser";
+import SearchBar from "./SearchBar";
 
 const Navbar = () => {
   return (
@@ -35,24 +29,7 @@ const Navbar = () => {
             />
           </Link>
 
-          <Form action="/products" className="hidden max-w-2xl flex-1 lg:flex">
-            <div className="relative w-full">
-              <input
-                type="search"
-                name="q"
-                placeholder="Search for products, brands and more..."
-                aria-label="Search products"
-                className="w-full rounded-full border border-gray-200 bg-gray-50/50 px-5 py-3 pr-12 text-sm transition-all focus:border-primary-500 focus:bg-white focus:ring-2 focus:ring-primary-500/20 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
-              />
-              <button
-                type="submit"
-                aria-label="Search"
-                className="absolute top-1/2 right-1.5 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-primary-600 text-white transition-colors hover:bg-primary-700"
-              >
-                <Search className="size-3.5" />
-              </button>
-            </div>
-          </Form>
+          <SearchBar />
 
           <nav className="hidden items-center gap-6 xl:flex" aria-label="Main">
             {navLinks.map((link) =>
