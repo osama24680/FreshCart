@@ -5,6 +5,12 @@ import {
   passwordValidationSchema,
   profileValidationSchema,
 } from "@/app/profile/profileValidation.schema";
+import {
+  forgotEmailValidationSchema,
+  newPasswordValidationSchema,
+  resetCodeValidationSchema,
+} from "@/app/(auth)/forgot-password/forgotPasswordValidation.schema";
+import { addressValidationSchema } from "@/app/profile/addresses/addressValidation.schema";
 import * as zod from "zod";
 
 export type From = "up" | "left" | "right" | "scale";
@@ -14,3 +20,11 @@ export type LoginSchemaType = zod.infer<typeof loginValidationSchema>;
 export type CheckoutSchemaType = zod.infer<typeof checkoutValidationSchema>;
 export type ProfileSchemaType = zod.infer<typeof profileValidationSchema>;
 export type PasswordSchemaType = zod.infer<typeof passwordValidationSchema>;
+export type ForgotEmailSchemaType = zod.infer<
+  typeof forgotEmailValidationSchema
+>;
+export type ResetCodeSchemaType = zod.infer<typeof resetCodeValidationSchema>;
+export type AddressSchemaType = zod.infer<typeof addressValidationSchema>;
+export type NewPasswordSchemaType = zod.infer<
+  typeof newPasswordValidationSchema
+>;

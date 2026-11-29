@@ -9,7 +9,7 @@ const protectedRoutes = [
   "/allorders",
   "/profile",
 ];
-const authRoutes = ["/login", "/signup"];
+const authRoutes = ["/login", "/signup", "/forgot-password"];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -44,5 +44,6 @@ export const config = {
     "/profile/:path*",
     "/login",
     "/signup",
+    "/forgot-password",
   ],
 };

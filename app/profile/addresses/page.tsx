@@ -4,6 +4,7 @@ import { Building2, MapPin, Phone } from "lucide-react";
 import { getSavedAddresses } from "@/api/actions/order.actions";
 import Loading from "../../_components/Loading/Loading";
 import NoItems from "../../_components/NoItems/NoItems";
+import AddAddress from "./AddAddress";
 
 export const metadata: Metadata = { title: "My Addresses | FreshCart" };
 
@@ -12,11 +13,14 @@ const RenderDesign = async () => {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-bold text-gray-800">My Addresses</h2>
-        <p className="text-sm text-gray-500">
-          Manage your saved delivery addresses
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-bold text-gray-800">My Addresses</h2>
+          <p className="text-sm text-gray-500">
+            Manage your saved delivery addresses
+          </p>
+        </div>
+        <AddAddress />
       </div>
 
       {!addresses.length ? (
@@ -24,7 +28,7 @@ const RenderDesign = async () => {
           <NoItems
             icon={MapPin}
             title="No saved addresses"
-            description="Addresses you save make checkout faster: pick one and your order is on its way."
+            description="Use Add Address above: saved addresses make checkout faster, just pick one and your order is on its way."
             action={{ label: "Go Shopping", href: "/products" }}
           />
         </div>
