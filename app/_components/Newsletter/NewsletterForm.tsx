@@ -15,7 +15,7 @@ const NewsletterForm = () => {
     return (
       <p
         role="status"
-        className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 font-medium text-emerald-700"
+        className="flex items-center gap-3 rounded-xl border border-primary-400/40 bg-primary-500/15 px-5 py-4 font-medium text-primary-200"
       >
         <CircleCheck className="size-5 shrink-0" aria-hidden="true" />
         Thanks! You&apos;re on the list.
@@ -33,11 +33,11 @@ const NewsletterForm = () => {
           autoComplete="email"
           placeholder="you@example.com"
           aria-label="Email address"
-          className="w-full min-w-0 flex-1 rounded-2xl border-2 border-gray-200 bg-white px-5 py-4 text-base text-gray-800 shadow-sm transition-all placeholder:text-gray-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 focus:outline-none"
+          className="w-full min-w-0 flex-1 rounded-xl border border-white/15 bg-white/5 px-5 py-4 text-base text-white transition-all placeholder:text-gray-500 focus:border-primary-400 focus:ring-4 focus:ring-primary-500/20 focus:outline-none"
         />
         <button
           type="submit"
-          className="group flex items-center justify-center gap-3 rounded-2xl bg-linear-to-r from-emerald-600 to-emerald-500 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-emerald-500/30 transition-all duration-300 hover:scale-[1.02] hover:from-emerald-500 hover:to-teal-500 hover:shadow-emerald-500/40"
+          className="group flex items-center justify-center gap-3 rounded-xl bg-primary-500 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-primary-600/30 transition-all duration-300 hover:bg-primary-400 motion-safe:hover:scale-[1.02]"
         >
           Subscribe
           <ArrowRight
@@ -46,8 +46,8 @@ const NewsletterForm = () => {
           />
         </button>
       </div>
-      <p className="mt-3 flex items-center gap-1.5 pl-1 text-xs text-gray-500">
-        <Sparkles className="size-3 text-emerald-500" aria-hidden="true" />
+      <p className="mt-3 flex items-center gap-1.5 pl-1 text-xs text-gray-400">
+        <Sparkles className="size-3 text-primary-400" aria-hidden="true" />
         Unsubscribe anytime. No spam, ever.
       </p>
     </form>

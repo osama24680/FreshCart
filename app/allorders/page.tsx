@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { privatePage } from "@/app/seo";
 import Link from "next/link";
 import { ChevronRight, Package, ShoppingBag } from "lucide-react";
 import { getUserOrders } from "@/api/actions/order.actions";
@@ -7,7 +8,10 @@ import Loading from "../_components/Loading/Loading";
 import NoItems from "../_components/NoItems/NoItems";
 import OrderCard from "./OrderCard";
 
-export const metadata: Metadata = { title: "My Orders | FreshCart" };
+export const metadata: Metadata = {
+  title: "My Orders | Vendora",
+  ...privatePage,
+};
 
 // This is also where Stripe sends the user back after paying online
 const RenderDesign = async () => {

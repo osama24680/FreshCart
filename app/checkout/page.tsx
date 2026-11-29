@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { privatePage } from "@/app/seo";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -13,7 +14,10 @@ import Loading from "../_components/Loading/Loading";
 import NoItems from "../_components/NoItems/NoItems";
 import CheckoutForm, { type ISummaryItem } from "./CheckoutForm";
 
-export const metadata: Metadata = { title: "Checkout | FreshCart" };
+export const metadata: Metadata = {
+  title: "Checkout | Vendora",
+  ...privatePage,
+};
 
 interface ICartLine {
   count: number;

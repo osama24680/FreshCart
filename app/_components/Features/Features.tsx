@@ -7,26 +7,26 @@ const features = [
   { Icon: Headset, title: "24/7 Support", text: "Contact us anytime" },
 ];
 
+// Sits right above the footer on every page: one rounded panel split into
+// four cells by hairlines (a grid with 1px gaps over a tinted background).
 const Features = () => {
   return (
-    <section
-      className="border-y border-primary-100 bg-primary-50"
-      aria-label="Store features"
-    >
-      <div className="container mx-auto px-4 py-6">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map(({ Icon, title, text }) => (
-            <div key={title} className="group flex items-center gap-3">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-100 transition-all duration-300 group-hover:rotate-6 group-hover:bg-primary-600 group-hover:shadow-lg group-hover:shadow-primary-600/30">
-                <Icon className="size-4.5 text-primary-600 transition-colors group-hover:text-white" />
-              </span>
-              <div>
-                <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
-                <p className="text-xs text-gray-500">{text}</p>
-              </div>
+    <section aria-label="Store features" className="container pt-6 pb-12">
+      <div className="grid gap-px overflow-hidden rounded-3xl bg-gray-200/70 ring-1 ring-gray-200/70 sm:grid-cols-2 lg:grid-cols-4">
+        {features.map(({ Icon, title, text }) => (
+          <div
+            key={title}
+            className="group flex items-center gap-4 bg-white p-6 transition-colors duration-300 hover:bg-gray-50"
+          >
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gray-900 text-white transition-all duration-300 group-hover:bg-primary-500 motion-safe:group-hover:-rotate-6">
+              <Icon className="size-5" />
+            </span>
+            <div>
+              <h3 className="text-sm font-bold text-gray-900">{title}</h3>
+              <p className="text-sm text-gray-500">{text}</p>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
     </section>
   );

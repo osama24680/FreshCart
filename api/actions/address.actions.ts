@@ -25,3 +25,19 @@ export async function addAddress(address: INewAddress) {
     message: (data.errors?.msg ?? data.message) as string,
   };
 }
+
+// Removes one saved address (the API has no edit, so this + add = "edit")
+export async function deleteAddress(addressId: string) {
+  const token = await getApiToken();
+  if (!token) return { ok: false, message: "Please sign in first" };
+
+  const response = await fetch(
+    `${baseURL}/api/v1/addresses/${encodeURIComponent(addressId)}`,
+    { method: "DELETE", headers: { token } },
+  );
+  const data = await response.json().catch(() => ({}));
+  return {
+    ok: response.ok,
+    message: (data.errors?.msg ?? data.message) as string,
+  };
+}

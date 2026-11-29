@@ -1,30 +1,28 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { sectionHeadingProps } from "@/interfaces";
 
+// Vendora heading: a small coral "eyebrow" line, then a big two-tone title
 const SectionHeading = ({ title, highlight, link }: sectionHeadingProps) => {
   return (
-    <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-      <div className="group/heading flex items-center gap-3">
-        <span className="h-8 w-1.5 rounded-full bg-linear-to-b from-emerald-500 to-emerald-700 transition-all duration-300 group-hover/heading:h-10" />
-        <h2 className="text-2xl font-bold text-gray-800 md:text-3xl">
-          {title}{" "}
-          <span className="bg-linear-to-r from-emerald-600 to-primary-500 bg-clip-text text-transparent">
-            {highlight}
-          </span>
+    <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="group/heading">
+        <span className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-primary-600 uppercase">
+          <span className="h-px w-6 bg-primary-500 transition-all duration-300 group-hover/heading:w-10" />
+          Vendora picks
+        </span>
+        <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">
+          {title} <span className="text-gray-400">{highlight}</span>
         </h2>
       </div>
 
       {link && (
         <Link
           href={link.href}
-          className="group/link flex items-center gap-2 self-end font-medium text-primary-600 transition-colors hover:text-primary-700 sm:self-auto"
+          className="group/link flex items-center gap-2 self-start rounded-xl border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-800 transition-all hover:border-gray-900 hover:bg-gray-900 hover:text-white sm:self-auto"
         >
-          <span className="relative">
-            {link.label}
-            <span className="absolute -bottom-0.5 left-0 h-0.5 w-0 rounded-full bg-current transition-all duration-300 group-hover/link:w-full" />
-          </span>
-          <ArrowRight className="size-4 transition-transform duration-300 group-hover/link:translate-x-1" />
+          {link.label}
+          <ArrowUpRight className="size-4 transition-transform duration-300 motion-safe:group-hover/link:rotate-45" />
         </Link>
       )}
     </div>

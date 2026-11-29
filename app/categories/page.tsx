@@ -2,14 +2,14 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Apple, Carrot, Clock, Layers, Sprout } from "lucide-react";
+import { ArrowUpRight, Clock, Headphones, Layers, Shirt, Watch } from "lucide-react";
 import getCategories from "@/api/categories.service";
 import getProductCountsByCategory from "@/api/getProductCounts.service";
 import Loading from "../_components/Loading/Loading";
 import Reveal from "../_components/Reveal/Reveal";
 
 export const metadata: Metadata = {
-  title: "All Categories | FreshCart",
+  title: "All Categories | Vendora",
   description: "Browse our wide range of product categories",
 };
 
@@ -43,9 +43,9 @@ const CategoriesGrid = async () => {
               <div
                 aria-disabled="true"
                 title="No products in this category yet"
-                className="relative h-full cursor-not-allowed overflow-hidden rounded-2xl border border-dashed border-gray-200 bg-gray-50/70 p-4 sm:p-6"
+                className="relative h-full cursor-not-allowed overflow-hidden rounded-3xl border border-dashed border-gray-200 bg-gray-50/70 p-2 pb-4"
               >
-                <div className="relative mb-4 aspect-square overflow-hidden rounded-xl bg-gray-100">
+                <div className="relative mb-4 aspect-square overflow-hidden rounded-2xl bg-gray-100">
                   <Image
                     src={category.image}
                     alt={category.name}
@@ -69,30 +69,34 @@ const CategoriesGrid = async () => {
             ) : (
               <Link
                 href={`/products?category=${category._id}`}
-                className="group relative block h-full overflow-hidden rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-primary-200 hover:shadow-xl hover:shadow-primary-600/10 sm:p-6"
+                className="group relative block h-full overflow-hidden rounded-3xl bg-white p-2 pb-4 ring-1 ring-gray-200/70 transition-all duration-300 hover:shadow-lift hover:ring-gray-300 motion-safe:hover:-translate-y-1"
               >
-                <div className="relative mb-4 aspect-square overflow-hidden rounded-xl bg-gray-50">
+                <div className="relative mb-4 aspect-square overflow-hidden rounded-2xl bg-gray-50">
                   <Image
                     src={category.image}
                     alt={category.name}
                     fill
                     sizes={imageSizes}
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-110"
                   />
-                  {/* Green tint that fades in over the photo on hover */}
-                  <span className="absolute inset-0 bg-linear-to-t from-primary-600/25 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  {/* Ink tint + arrow that fade in over the photo on hover */}
+                  <span className="absolute inset-0 flex items-end justify-end bg-linear-to-t from-gray-950/60 to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <span className="flex size-9 translate-y-2 items-center justify-center rounded-xl bg-white text-gray-900 transition-transform duration-300 group-hover:translate-y-0">
+                      <ArrowUpRight className="size-4" />
+                    </span>
+                  </span>
                 </div>
 
-                <h3 className="text-center font-bold text-gray-900 transition-colors group-hover:text-primary-600">
+                <h3 className="text-center font-bold text-gray-900">
                   {category.name}
                 </h3>
                 {count > 0 && (
-                  <p className="mt-1 text-center text-xs text-primary-600">
+                  <p className="mt-1 text-center text-xs text-gray-500">
                     {count} {count === 1 ? "Product" : "Products"}
                   </p>
                 )}
 
-                <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-linear-to-r from-primary-500 to-emerald-600 transition-all duration-500 group-hover:w-full" />
+                <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-linear-to-r from-primary-500 to-iris-500 transition-all duration-500 group-hover:w-full" />
               </Link>
             )}
           </Reveal>
@@ -105,14 +109,14 @@ const CategoriesGrid = async () => {
 export default function CategoriesPage() {
   return (
     <main className="min-h-screen bg-gray-50/50">
-      <section className="relative overflow-hidden bg-linear-to-br from-primary-600 via-primary-500 to-primary-400 text-white">
+      <section className="page-hero relative overflow-hidden text-white">
         {/* Decorative background, hidden from screen readers */}
         <div className="absolute inset-0" aria-hidden="true">
           <span className="absolute -top-20 -right-16 size-72 rounded-full bg-white/10" />
           <span className="absolute -bottom-24 left-1/3 size-56 rounded-full bg-white/5" />
-          <Apple className="absolute top-8 right-[12%] hidden size-14 text-white/15 motion-safe:animate-float sm:block" />
-          <Carrot className="absolute right-[30%] bottom-8 hidden size-10 text-white/15 motion-safe:animate-[float_8s_ease-in-out_1s_infinite] sm:block" />
-          <Sprout className="absolute right-[5%] bottom-6 hidden size-11 text-white/15 motion-safe:animate-[float_7s_ease-in-out_0.5s_infinite] sm:block" />
+          <Shirt className="absolute top-8 right-[12%] hidden size-14 text-white/15 motion-safe:animate-float sm:block" />
+          <Headphones className="absolute right-[30%] bottom-8 hidden size-10 text-white/15 motion-safe:animate-[float_8s_ease-in-out_1s_infinite] sm:block" />
+          <Watch className="absolute right-[5%] bottom-6 hidden size-11 text-white/15 motion-safe:animate-[float_7s_ease-in-out_0.5s_infinite] sm:block" />
         </div>
 
         <div className="relative container mx-auto px-4 py-12 sm:py-16">

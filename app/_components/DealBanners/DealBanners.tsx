@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Apple, ArrowRight, Carrot, Flame, Sparkles } from "lucide-react";
+import { ArrowRight, Flame, Footprints, Headphones, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Reveal from "../Reveal/Reveal";
 import CopyCode from "./CopyCode";
@@ -8,27 +8,27 @@ const deals = [
   {
     badge: "Deal of the Day",
     BadgeIcon: Flame,
-    title: "Fresh Organic Fruits",
-    text: "Get up to 40% off on selected organic fruits",
+    title: "Sound On, Price Down",
+    text: "Up to 40% off headphones, speakers and smart audio",
     discount: "40%",
-    code: "ORGANIC40",
+    code: "SOUND40",
     cta: { label: "Shop Now", href: "/products" },
-    Watermark: Apple,
-    bg: "from-emerald-600 via-emerald-700 to-emerald-800",
-    btn: "text-emerald-700",
+    Watermark: Headphones,
+    bg: "from-gray-950 via-gray-900 to-iris-600",
+    btn: "text-gray-900",
     from: "left" as const,
   },
   {
     badge: "New Arrivals",
     BadgeIcon: Sparkles,
-    title: "Exotic Vegetables",
-    text: "Discover our latest collection of premium vegetables",
+    title: "Fresh Kicks Season",
+    text: "The newest sneakers and street styles just landed",
     discount: "25%",
-    code: "FRESH25",
+    code: "KICKS25",
     cta: { label: "Explore Now", href: "/products?sort=newest" },
-    Watermark: Carrot,
-    bg: "from-orange-600 via-orange-600 to-rose-700",
-    btn: "text-orange-700",
+    Watermark: Footprints,
+    bg: "from-primary-500 via-primary-600 to-primary-800",
+    btn: "text-primary-700",
     from: "right" as const,
   },
 ];
@@ -37,13 +37,18 @@ const DealBanners = () => {
   return (
     // overflow-x-clip: banners start off to the side, which must not widen the page
     <section className="overflow-x-clip py-10">
-      <div className="container mx-auto px-4">
-        <div className="grid gap-6 md:grid-cols-2">
-          {deals.map((deal) => (
-            <Reveal key={deal.title} from={deal.from}>
+      <div className="container">
+        {/* Asymmetric grid: the first banner is wider (7/12), the second 5/12 */}
+        <div className="grid gap-4 lg:grid-cols-12">
+          {deals.map((deal, i) => (
+            <Reveal
+              key={deal.title}
+              from={deal.from}
+              className={i === 0 ? "h-full lg:col-span-7" : "h-full lg:col-span-5"}
+            >
               <div
                 className={cn(
-                  "group relative h-full overflow-hidden rounded-3xl bg-linear-to-br p-8 text-white shadow-lg transition-shadow duration-500 hover:shadow-2xl",
+                  "group relative h-full overflow-hidden rounded-3xl bg-linear-to-br p-8 text-white transition-shadow duration-500 hover:shadow-lift sm:p-10",
                   deal.bg,
                 )}
               >
@@ -59,12 +64,12 @@ const DealBanners = () => {
                 />
 
                 <div className="relative z-10">
-                  <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-sm backdrop-blur-sm">
+                  <div className="mb-4 inline-flex items-center gap-2 rounded-lg bg-white/15 px-3 py-1 text-sm font-semibold backdrop-blur-sm">
                     <deal.BadgeIcon className="size-4 motion-safe:animate-pulse" />
                     <span>{deal.badge}</span>
                   </div>
 
-                  <h3 className="mb-2 text-2xl font-bold md:text-3xl">{deal.title}</h3>
+                  <h3 className="mb-2 text-3xl font-extrabold md:text-4xl">{deal.title}</h3>
                   <p className="mb-5 text-white/95">{deal.text}</p>
 
                   <div className="mb-6 flex flex-wrap items-center gap-4">
@@ -78,7 +83,7 @@ const DealBanners = () => {
                   <Link
                     href={deal.cta.href}
                     className={cn(
-                      "group/btn inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold shadow-md transition-all duration-300 hover:gap-3 hover:shadow-lg",
+                      "group/btn inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 font-semibold shadow-md transition-all duration-300 hover:gap-3 hover:shadow-lg",
                       deal.btn,
                     )}
                   >

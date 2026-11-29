@@ -1,33 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  Apple,
-  Carrot,
-  Citrus,
+  Gem,
+  Headphones,
   House,
-  ShoppingCart,
-  Sprout,
+  Shirt,
+  ShoppingBag,
+  Watch,
 } from "lucide-react";
 import GoBackButton from "./_components/GoBackButton/GoBackButton";
 
 export const metadata: Metadata = {
-  title: "Page Not Found | FreshCart",
+  title: "Page Not Found | Vendora",
 };
 
 const floatingIcons = [
-  { Icon: Apple, className: "top-[10%] left-[5%] size-9 text-primary-200 animate-float" },
-  { Icon: Carrot, className: "top-[20%] right-[10%] size-7.5 text-primary-200 animate-[float_8s_ease-in-out_1s_infinite]" },
-  { Icon: Citrus, className: "bottom-[25%] left-[8%] size-7.5 text-primary-200 animate-[float_7s_ease-in-out_0.5s_infinite]" },
-  { Icon: Sprout, className: "bottom-[15%] right-[15%] size-9 text-primary-200 animate-[float_9s_ease-in-out_2s_infinite]" },
-  { Icon: Apple, className: "top-[50%] left-[15%] size-6 text-primary-100 animate-[float_5s_ease-in-out_1.5s_infinite]" },
-  { Icon: Carrot, className: "top-[40%] right-[5%] size-6 text-primary-100 animate-[float_6s_ease-in-out_0.8s_infinite]" },
+  { Icon: Shirt, className: "top-[10%] left-[5%] size-9 text-primary-200 animate-float" },
+  { Icon: Headphones, className: "top-[20%] right-[10%] size-7.5 text-primary-200 animate-[float_8s_ease-in-out_1s_infinite]" },
+  { Icon: Gem, className: "bottom-[25%] left-[8%] size-7.5 text-primary-200 animate-[float_7s_ease-in-out_0.5s_infinite]" },
+  { Icon: Watch, className: "bottom-[15%] right-[15%] size-9 text-primary-200 animate-[float_9s_ease-in-out_2s_infinite]" },
+  { Icon: Gem, className: "top-[50%] left-[15%] size-6 text-primary-100 animate-[float_5s_ease-in-out_1.5s_infinite]" },
+  { Icon: Shirt, className: "top-[40%] right-[5%] size-6 text-primary-100 animate-[float_6s_ease-in-out_0.8s_infinite]" },
 ];
 
 const destinations = [
   { label: "All Products", href: "/products", primary: true },
   { label: "Categories", href: "/categories" },
-  { label: "Today's Deals", href: "/deals" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Brands", href: "/brands" },
+  { label: "Wishlist", href: "/wishlist" },
 ];
 
 export default function NotFound() {
@@ -48,13 +48,13 @@ export default function NotFound() {
             <div className="relative h-52 w-64 sm:h-60 sm:w-72">
               <div className="absolute inset-x-0 top-4 mx-auto flex h-40 w-52 items-center justify-center overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-xl shadow-gray-200/60 sm:h-44 sm:w-60">
                 <div className="absolute inset-0 bg-linear-to-br from-primary-50/80 via-transparent to-primary-100/40" />
-                <ShoppingCart className="relative size-15 text-primary-400/80 sm:size-18" />
+                <ShoppingBag className="relative size-15 text-primary-400/80 sm:size-18" />
               </div>
 
               <div className="absolute -top-2 -right-2 sm:top-0 sm:right-0">
                 <div className="relative">
                   <div className="absolute -inset-2 rounded-full bg-white shadow-lg" />
-                  <div className="relative flex size-16 items-center justify-center rounded-full bg-linear-to-br from-primary-500 to-primary-600 shadow-lg shadow-primary-500/40 sm:size-20">
+                  <div className="relative flex size-16 items-center justify-center rounded-2xl bg-gray-950 shadow-lg shadow-gray-900/30 sm:size-20">
                     <span className="text-xl font-black tracking-tight text-white sm:text-2xl">
                       404
                     </span>
@@ -77,7 +77,7 @@ export default function NotFound() {
           </h1>
           <p className="mx-auto max-w-md text-lg leading-relaxed text-gray-500">
             Looks like this page went out of stock! Don&apos;t worry,
-            there&apos;s plenty more fresh content to explore.
+            there&apos;s plenty more great stuff to explore.
           </p>
         </div>
 
