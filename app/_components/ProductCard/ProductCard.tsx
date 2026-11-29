@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Eye, GitCompareArrows, Heart, Plus } from "lucide-react";
+import { Eye, Heart, Plus } from "lucide-react";
 import { IProduct } from "@/interfaces";
+import CompareButton from "../Compare/CompareButton";
+import { toCompareItem } from "../Compare/compareItem";
 import Rating from "../Rating/Rating";
 import { AddButton } from "../AddButtonCart";
 
@@ -43,14 +45,10 @@ const ProductCard = ({ product }: { product: IProduct }) => {
           >
             <Heart className="size-4" />
           </button>
-          <button
-            type="button"
-            title="Compare"
-            aria-label={`Compare ${product.title}`}
+          <CompareButton
+            item={toCompareItem(product)}
             className={`${actionClass} hover:text-primary-600`}
-          >
-            <GitCompareArrows className="size-4" />
-          </button>
+          />
           <Link
             href={href}
             title="View product"

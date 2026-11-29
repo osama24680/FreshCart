@@ -5,6 +5,7 @@ import { getSavedAddresses } from "@/api/actions/order.actions";
 import Loading from "../../_components/Loading/Loading";
 import NoItems from "../../_components/NoItems/NoItems";
 import AddAddress from "./AddAddress";
+import DeleteAddress from "./DeleteAddress";
 
 export const metadata: Metadata = { title: "My Addresses | FreshCart" };
 
@@ -42,8 +43,11 @@ const RenderDesign = async () => {
               <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-600 transition-colors group-hover:bg-primary-600 group-hover:text-white">
                 <MapPin className="size-5" aria-hidden="true" />
               </span>
-              <div className="min-w-0">
-                <h3 className="font-semibold text-gray-800">{address.name}</h3>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="font-semibold text-gray-800">{address.name}</h3>
+                  <DeleteAddress addressId={address._id} name={address.name} />
+                </div>
                 <p className="text-sm text-gray-500">{address.details}</p>
                 <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
                   <span className="flex items-center gap-1">

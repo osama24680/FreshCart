@@ -1,0 +1,56 @@
+@AGENTS.md
+
+# FreshCart
+
+E-commerce clone of the FreshCart design (Figma), built on the Route e-commerce API.
+
+## Working with the user
+
+- Reply in **Egyptian Arabic**. The user is a junior front-end developer: explain simply, with small examples.
+- If the user asks "what's the problem" or "explain", **explain only**, don't edit. If they say "write the code here", give it in chat, not in files.
+- **Never commit** unless asked. No Claude/AI attribution in commits.
+- Every UI piece gets a **creative touch** (motion, hover, depth) beyond the plain design, always with `motion-safe:`.
+- Keep token use low: prefer `npx tsc --noEmit` + `npx eslint <files>` over browser checks for small changes. Use the Edit tool for multi-line edits, not perl/sed regex (it has broken brackets before).
+- Never submit real credentials or create accounts on the external API while testing.
+
+## Design
+
+- Figma (read-only): file `HbY7MNOm7YZEPHGT9GLJ6d`, page node `12:2477`. Frames exist for home, product details, auth pages, cart, checkout, orders, search, wishlist, profile, brands, categories, products, forgot/reset password.
+- Tailwind v4 only (no SCSS). Brand color tokens `primary-50…900` (green) and keyframes `float`, `progress`, `grow`, `pop` in `app/globals.css`.
+- `cn` comes from the `cn` package and does **not** merge conflicting classes: override a shadcn class with `!` (e.g. `basis-1/2!`).
+- Reusable pieces: `ProductCard`, `NoItems` (empty states), `Pagination`, `Loading`, `SectionHeading`, `Reveal`, `AppToaster`.
+
+## Stack
+
+- Next.js 16.4.6 App Router, `cacheComponents: true`, `partialPrefetching: true`. `proxy.ts` replaces middleware.
+- Anything reading `params`, `searchParams`, `cookies()` or the session must sit inside `<Suspense>`.
+- Server components by default; small client components only for interaction (buttons, forms, menus).
+- NextAuth v4 (credentials providers `login` and `register`). Secret env var: `Next_AUTH_SECRET` (in `.env.local`, with `NEXTAUTH_URL`).
+- Forms: react-hook-form + zod + shadcn `Field`. Use the `add-form` skill. Schemas sit next to the page; types go in `types/index.ts`.
+
+## Data layer
+
+- API base URL: `baseURL` in `api/constants.ts` (`https://ecommerce.routemisr.com`).
+- `api/*.service.ts`: reads. Naming: `fetchX` = internal, `"use cache"` + `cacheLife`, throws on failure; `getX` = exported, wraps `fetchX` in try/catch with a safe fallback (so failures aren't cached).
+- `api/actions/*.actions.ts`: `"use server"` actions (cart, wishlist, order, address, user, auth). They return `{ ok, message }`.
+- Token: `getApiToken()` / `getUserId()` in `app/_components/utilities.ts` (they call `await connection()` first).
+- After a mutation: `router.refresh()`. After login/signup/logout/password change: full reload with `navigateWithToast()` (`app/_components/AppToaster/flashToast.ts`), because the Navbar (in the layout) must redraw.
+- Navbar counts (`WishlistCount`, `CartCount`, `OrdersCount`) are server components in `<Suspense>`; `MobileMenu` (client) receives them as props.
+- Protected routes: add to **both** `protectedRoutes` and `matcher` in `proxy.ts`.
+- Product filters live in the URL (`app/products/filters.ts`); options shown come from `getCatalog()` + `app/products/facets.ts`.
+
+## Route API gotchas
+
+- `keyword` search does not work (always 0 results). Filters that work: `category[in]`, `brand[in]`, `price[gte]`/`price[lte]`, `sort`, `page`, `limit` (max 50 per page).
+- Price filter and sort use the **original** `price`, not `priceAfterDiscount`.
+- Cart: `PUT /cart/:id` with body `{ count }` only works for a product already in the cart.
+- Addresses have no edit endpoint (delete + add).
+- Stripe checkout returns the user to `NEXTAUTH_URL` + `/allorders`.
+
+## Not done yet
+
+Grid/list toggle, cart drawer, wishlist heart in `ProductCard`, `error.tsx` pages, SEO/Open Graph.
+
+Compare: `CompareProvider` (in `Providers.tsx`) keeps up to 4 items in localStorage; `useCompare()` in client components; `toCompareItem` lives in the plain `compareItem.ts` so server components can call it.
+
+Note: `/products` filters, searches (`?q=`), sorts and paginates in code over the cached `fetchAllProducts()`, using the sale price (`priceAfterDiscount ?? price`).

@@ -37,10 +37,10 @@ const ForgotPasswordPage = () => {
                   <Lock className="size-9" aria-hidden="true" />
                 </span>
               </span>
-              <span className="absolute top-2 -left-20 flex size-14 -rotate-12 items-center justify-center rounded-2xl bg-white text-primary-600 shadow-lg motion-safe:animate-float [animation-duration:5s]">
+              <span className="absolute top-2 -left-20 flex size-14 -rotate-12 items-center justify-center rounded-2xl bg-white text-primary-600 shadow-lg motion-safe:animate-float animation-duration:[5s]">
                 <Mail className="size-6" aria-hidden="true" />
               </span>
-              <span className="absolute top-4 -right-20 flex size-14 rotate-12 items-center justify-center rounded-2xl bg-white text-primary-600 shadow-lg motion-safe:animate-float [animation-delay:1.5s] [animation-duration:6s]">
+              <span className="absolute top-4 -right-20 flex size-14 rotate-12 items-center justify-center rounded-2xl bg-white text-primary-600 shadow-lg motion-safe:animate-float [animation-delay:1.5s] animation-duration:[6s]">
                 <ShieldCheck className="size-6" aria-hidden="true" />
               </span>
               <span

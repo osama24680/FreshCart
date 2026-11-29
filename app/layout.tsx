@@ -5,6 +5,7 @@ import Features from "./_components/Features/Features";
 import Footer from "./_components/Footer/Footer";
 import Navbar from "./_components/Navbar/Navbar";
 import AppToaster from "./_components/AppToaster/AppToaster";
+import CompareBar from "./_components/Compare/CompareBar";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import Providers from "./_components/Providers";
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <Features />
           <Footer />
+          <CompareBar />
           <AppToaster />
         </Providers>
       </body>
