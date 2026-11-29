@@ -9,7 +9,7 @@ const OrdersCount = async () => {
   return (
     <span
       aria-hidden="true"
-      className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1 text-[11px] leading-none font-bold text-white ring-2 ring-white motion-safe:animate-pop"
+      className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-iris-500 px-1 text-[11px] leading-none font-bold text-white ring-2 ring-white motion-safe:animate-pop"
     >
       {count > 99 ? "99+" : count}
     </span>

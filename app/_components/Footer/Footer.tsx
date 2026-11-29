@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { CreditCard, Mail, MapPin, Phone } from "lucide-react";
 import CurrentYear from "./CurrentYear";
+import Logo from "../Logo/Logo";
 import {
   FacebookIcon,
   InstagramIcon,
@@ -62,74 +62,60 @@ const socials = [
 
 const payments = ["Visa", "Mastercard", "PayPal"];
 
-const linkClass = "text-sm text-gray-400 transition-colors hover:text-primary-400";
+const linkClass = "text-sm text-gray-400 transition-colors hover:text-white";
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-white">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
-            <Link
-              href="/"
-              className="mb-6 inline-block rounded-lg bg-white px-4 py-2"
-            >
-              <Image
-                src="/images/freshcart-logo.svg"
-                alt="FreshCart Logo"
-                width={160}
-                height={31}
-                className="h-8 w-auto"
-              />
+    <footer className="relative overflow-hidden bg-gray-950 text-white">
+      <div className="container pt-16 pb-10">
+        {/* Top band: logo + promise on the left, contact cards on the right */}
+        <div className="mb-14 flex flex-col justify-between gap-8 border-b border-white/10 pb-12 lg:flex-row lg:items-end">
+          <div className="max-w-md">
+            <Link href="/" aria-label="Vendora home" className="mb-5 inline-block">
+              <Logo tone="light" />
             </Link>
-            <p className="mb-6 text-sm leading-relaxed text-gray-400">
-              FreshCart is your one-stop destination for quality products. From
-              fashion to electronics, we bring you the best brands at
-              competitive prices with a seamless shopping experience.
+            <p className="text-sm leading-relaxed text-gray-400">
+              Vendora brings fashion, electronics and everyday essentials from
+              the brands you love together in one cart, with honest prices and
+              fast delivery across Egypt.
             </p>
-
-            <div className="mb-6 space-y-3">
-              <a
-                href="tel:+18001234567"
-                className={`flex items-center gap-3 ${linkClass}`}
-              >
-                <Phone className="size-3.5 text-primary-500" />
-                <span>+1 (800) 123-4567</span>
-              </a>
-              <a
-                href="mailto:support@freshcart.com"
-                className={`flex items-center gap-3 ${linkClass}`}
-              >
-                <Mail className="size-3.5 text-primary-500" />
-                <span>support@freshcart.com</span>
-              </a>
-              <div className="flex items-start gap-3 text-sm text-gray-400">
-                <MapPin className="mt-0.5 size-3.5 shrink-0 text-primary-500" />
-                <span>123 Commerce Street, New York, NY 10001</span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              {socials.map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="flex size-10 items-center justify-center rounded-full bg-gray-800 text-gray-400 transition-all duration-300 hover:-translate-y-1 hover:bg-primary-600 hover:text-white hover:shadow-lg hover:shadow-primary-600/40 [&>svg]:size-4"
-                >
-                  <Icon />
-                </a>
-              ))}
-            </div>
           </div>
 
+          <div className="grid gap-3 sm:grid-cols-3">
+            <a
+              href="tel:+18001234567"
+              className="group rounded-2xl border border-white/10 p-4 transition-colors hover:border-primary-400/50 hover:bg-white/5"
+            >
+              <Phone className="mb-3 size-4 text-primary-400" />
+              <span className="block text-xs text-gray-500">Call us</span>
+              <span className="text-sm font-semibold">+1 (800) 123-4567</span>
+            </a>
+            <a
+              href="mailto:hello@vendora.shop"
+              className="group rounded-2xl border border-white/10 p-4 transition-colors hover:border-primary-400/50 hover:bg-white/5"
+            >
+              <Mail className="mb-3 size-4 text-primary-400" />
+              <span className="block text-xs text-gray-500">Email</span>
+              <span className="text-sm font-semibold">hello@vendora.shop</span>
+            </a>
+            <div className="rounded-2xl border border-white/10 p-4">
+              <MapPin className="mb-3 size-4 text-primary-400" />
+              <span className="block text-xs text-gray-500">Visit</span>
+              <span className="text-sm font-semibold">Cairo, Egypt</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-[repeat(4,1fr)_auto]">
           {columns.map((col) => (
-            <div key={col.title} className="lg:col-span-2">
-              <h3 className="mb-5 text-lg font-semibold">{col.title}</h3>
+            <div key={col.title}>
+              <h3 className="mb-5 text-xs font-semibold tracking-[0.2em] text-gray-500 uppercase">
+                {col.title}
+              </h3>
               <ul className="space-y-3">
                 {col.links.map((link) => (
                   <li key={link.href}>
-                    {/* A small green dash slides in before the text on hover */}
+                    {/* A small coral dash slides in before the text on hover */}
                     <Link
                       href={link.href}
                       className={`group/link inline-flex items-center ${linkClass}`}
@@ -142,20 +128,46 @@ const Footer = () => {
               </ul>
             </div>
           ))}
+
+          <div className="col-span-2 md:col-span-4 lg:col-span-1">
+            <h3 className="mb-5 text-xs font-semibold tracking-[0.2em] text-gray-500 uppercase">
+              Follow
+            </h3>
+            <div className="flex items-center gap-2">
+              {socials.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="flex size-10 items-center justify-center rounded-xl border border-white/10 text-gray-400 transition-all duration-300 hover:border-primary-500 hover:bg-primary-500 hover:text-white motion-safe:hover:-translate-y-1 [&>svg]:size-4"
+                >
+                  <Icon />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="border-t border-gray-800">
-        <div className="container mx-auto px-4 py-6">
+      {/* Giant outlined wordmark as a backdrop */}
+      <p
+        aria-hidden="true"
+        className="pointer-events-none -mb-[0.22em] text-center font-heading text-[22vw] leading-none font-extrabold tracking-tighter text-transparent select-none [-webkit-text-stroke:1px_rgb(255_255_255/0.08)] lg:text-[17rem]"
+      >
+        vendora
+      </p>
+
+      <div className="relative border-t border-white/10 bg-gray-950">
+        <div className="container py-6">
           <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-            <p className="text-center text-sm text-gray-400 md:text-left">
-              © <CurrentYear /> FreshCart. All rights reserved.
+            <p className="text-center text-sm text-gray-500 md:text-left">
+              © <CurrentYear /> Vendora. All rights reserved.
             </p>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
               {payments.map((p) => (
                 <span
                   key={p}
-                  className="flex items-center gap-2 text-sm text-gray-400"
+                  className="flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1 text-xs text-gray-400"
                 >
                   <CreditCard className="size-3.5" />
                   {p}

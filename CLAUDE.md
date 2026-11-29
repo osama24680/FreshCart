@@ -2,7 +2,7 @@
 
 # FreshCart
 
-E-commerce clone of the FreshCart design (Figma), built on the Route e-commerce API.
+Vendora: a multi-category e-commerce store (started as a clone of the FreshCart Figma design), built on the Route e-commerce API.
 
 ## Working with the user
 
@@ -16,7 +16,8 @@ E-commerce clone of the FreshCart design (Figma), built on the Route e-commerce 
 ## Design
 
 - Figma (read-only): file `HbY7MNOm7YZEPHGT9GLJ6d`, page node `12:2477`. Frames exist for home, product details, auth pages, cart, checkout, orders, search, wishlist, profile, brands, categories, products, forgot/reset password.
-- Tailwind v4 only (no SCSS). Brand color tokens `primary-50…900` (green) and keyframes `float`, `progress`, `grow`, `pop` in `app/globals.css`.
+- Rebranded to **Vendora** ("Ink & Coral"): the Figma is now only a layout reference. Tokens in `app/globals.css`: `primary-*` = coral, `gray-*` re-mapped to ink, `iris-*` accent, `shadow-soft`/`shadow-lift`, fonts Sora (headings) + Inter (body). `container` is the page grid (84rem, fluid gutters); inner-page headers use `.page-hero`. Logo = `app/_components/Logo/Logo.tsx`. Keep shopping/fashion/tech icons (no food).
+- Tailwind v4 only (no SCSS). Keyframes `float`, `progress`, `grow`, `pop`, `marquee` in `app/globals.css`.
 - `cn` comes from the `cn` package and does **not** merge conflicting classes: override a shadcn class with `!` (e.g. `basis-1/2!`).
 - Reusable pieces: `ProductCard`, `NoItems` (empty states), `Pagination`, `Loading`, `SectionHeading`, `Reveal`, `AppToaster`.
 

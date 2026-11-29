@@ -122,7 +122,7 @@ const CompareTable = () => {
         </p>
         <Link
           href="/products"
-          className="rounded-full bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-600/25 transition-all hover:bg-primary-700 motion-safe:hover:-translate-y-0.5"
+          className="rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-600/25 transition-all hover:bg-primary-700 motion-safe:hover:-translate-y-0.5"
         >
           Browse Products
         </Link>

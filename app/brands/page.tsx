@@ -9,7 +9,7 @@ import Loading from "../_components/Loading/Loading";
 import Reveal from "../_components/Reveal/Reveal";
 
 export const metadata: Metadata = {
-  title: "Top Brands | FreshCart",
+  title: "Top Brands | Vendora",
   description: "Shop from your favorite brands",
 };
 
@@ -118,8 +118,8 @@ const BrandsGrid = async () => {
 export default function BrandsPage() {
   return (
     <main className="min-h-screen bg-gray-50/50">
-      {/* ===== Header (Figma: purple gradient, breadcrumb, tag icon + title) ===== */}
-      <section className="relative overflow-hidden bg-linear-to-br from-violet-600 via-purple-500 to-fuchsia-500 text-white">
+      {/* ===== Header (ink page-hero card, breadcrumb, tag icon + title) ===== */}
+      <section className="page-hero relative overflow-hidden text-white">
         {/* Decorative background, hidden from screen readers */}
         <div className="absolute inset-0" aria-hidden="true">
           <span className="absolute -top-20 -right-16 size-72 rounded-full bg-white/10" />

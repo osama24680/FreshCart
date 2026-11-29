@@ -9,7 +9,7 @@ import PasswordForm from "./PasswordForm";
 import ProfileForm from "./ProfileForm";
 
 export const metadata: Metadata = {
-  title: "Account Settings | FreshCart",
+  title: "Account Settings | Vendora",
   ...privatePage,
 };
 

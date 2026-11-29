@@ -3,19 +3,15 @@ import { navigateWithToast } from "@/app/_components/AppToaster/flashToast";
 import { useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Image from "next/image";
 import Link from "next/link";
 import {
-  Clock,
   Eye,
   EyeOff,
   LoaderCircle,
   Lock,
   LogIn,
   Mail,
-  ShieldHalf,
   Star,
-  Truck,
   Users,
 } from "lucide-react";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
@@ -23,14 +19,10 @@ import { Input } from "@/components/ui/input";
 import { LoginSchemaType } from "@/types";
 import { loginValidationSchema } from "./loginValidation.schema";
 import { FacebookLogo, GoogleLogo } from "../AuthLogos";
+import AuthShowcase from "../AuthShowcase";
+import Logo from "@/app/_components/Logo/Logo";
 import { signIn } from "next-auth/react";
 import toast from "react-hot-toast";
-
-const highlights = [
-  { Icon: Truck, label: "Free Delivery" },
-  { Icon: ShieldHalf, label: "Secure Payment" },
-  { Icon: Clock, label: "24/7 Support" },
-];
 
 const trust = [
   { Icon: Lock, label: "SSL Secured" },
@@ -83,49 +75,23 @@ const LoginPage = () => {
 
   return (
     <main className="py-4">
-      {/* Fills the screen under the header: 113px = announcement bar + navbar, 2rem = main padding */}
-      <div className="container mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 lg:min-h-[calc(100dvh-113px-2rem)] lg:grid-cols-2">
-        <div className="hidden space-y-6 text-center lg:block">
-          <Image
-            src="/images/login-hero.png"
-            alt=""
-            width={1024}
-            height={1024}
-            sizes="(min-width: 1280px) 600px, 50vw"
-            className="h-96 w-full rounded-2xl object-cover shadow-lg transition-transform duration-500 hover:scale-[1.02]"
+      {/* Fills the screen under the header: announcement bar + navbar (+ nav rail on xl), 2rem = main padding */}
+      <div className="container mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-12 px-4 lg:min-h-[calc(100dvh-116px-2rem)] xl:min-h-[calc(100dvh-164px-2rem)] lg:grid-cols-2">
+        <div className="hidden h-full py-4 lg:block">
+          <AuthShowcase
+            title="Everything you love, one cart away."
+            text="Sign in to pick up where you left off: your cart, wishlist and orders are waiting."
           />
-          <div className="space-y-4">
-            <h2 className="text-3xl font-bold text-gray-800">
-              FreshCart - Your One-Stop Shop for Fresh Products
-            </h2>
-            <p className="text-lg text-gray-600">
-              Join thousands of happy customers who trust FreshCart for their
-              daily grocery needs
-            </p>
-            <ul className="flex items-center justify-center gap-8 text-sm text-gray-500">
-              {highlights.map(({ Icon, label }) => (
-                <li key={label} className="flex items-center gap-2">
-                  <Icon
-                    className="size-4 text-primary-600"
-                    aria-hidden="true"
-                  />
-                  {label}
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
-        <div className="rounded-2xl bg-white p-8 shadow-xl lg:p-12">
+        <div className="self-center rounded-3xl bg-white p-8 ring-1 ring-gray-200/70 shadow-soft lg:p-12">
           <div className="mb-8 text-center">
-            <p className="mb-4 text-3xl font-bold text-primary-600">
-              Fresh<span className="text-gray-800">Cart</span>
-            </p>
+            <Logo className="mb-6" />
             <h1 className="mb-2 text-2xl font-bold text-gray-800">
               Welcome Back!
             </h1>
             <p className="text-gray-600">
-              Sign in to continue your fresh shopping experience
+              Sign in to continue shopping
             </p>
           </div>
 
@@ -265,7 +231,7 @@ const LoginPage = () => {
           </form>
 
           <p className="mt-8 border-t border-gray-100 pt-6 text-center text-gray-600">
-            New to FreshCart?
+            New to Vendora?
             <Link
               href="/signup"
               className="ms-2 font-semibold text-primary-600 hover:text-primary-700"

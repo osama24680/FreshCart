@@ -15,7 +15,7 @@ import NoItems from "../_components/NoItems/NoItems";
 import CheckoutForm, { type ISummaryItem } from "./CheckoutForm";
 
 export const metadata: Metadata = {
-  title: "Checkout | FreshCart",
+  title: "Checkout | Vendora",
   ...privatePage,
 };
 

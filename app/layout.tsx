@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Exo } from "next/font/google";
+import { Inter, Sora } from "next/font/google";
 import AnnouncementBar from "./_components/AnnouncementBar/AnnouncementBar";
 import Features from "./_components/Features/Features";
 import Footer from "./_components/Footer/Footer";
@@ -12,8 +12,15 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import Providers from "./_components/Providers";
 import { baseOpenGraph, siteName, siteUrl } from "./seo";
-const exo = Exo({
-  variable: "--font-exo",
+// Vendora type pair: Sora for headings (geometric, confident),
+// Inter for body text (very readable at small sizes)
+const sora = Sora({
+  variable: "--font-sora",
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "800"],
+});
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -23,13 +30,13 @@ const description =
 // Defaults for every page. app/opengraph-image.tsx adds the share image.
 export const metadata: Metadata = {
   metadataBase: siteUrl, // turns "/opengraph-image" into a full https://... link
-  title: "FreshCart | Shop Smarter, Live Fresher",
+  title: "Vendora | Everything You Love, One Cart",
   description,
   applicationName: siteName,
-  keywords: ["online shopping", "fashion", "electronics", "Egypt", "FreshCart"],
+  keywords: ["online shopping", "fashion", "electronics", "Egypt", "Vendora"],
   openGraph: {
     ...baseOpenGraph,
-    title: "FreshCart | Shop Smarter, Live Fresher",
+    title: "Vendora | Everything You Love, One Cart",
     description,
     url: "/",
   },
@@ -38,8 +45,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn("font-sans", exo.variable)}>
-      <body className="min-h-screen bg-white font-sans font-medium text-gray-700 antialiased">
+    <html lang="en" className={cn("font-sans", sora.variable, inter.variable)}>
+      <body className="min-h-screen bg-white font-sans text-gray-700 antialiased">
         <Providers>
           <AnnouncementBar />
           <Navbar />

@@ -45,7 +45,7 @@ const parseSpecs = (description: string) => {
 export async function generateMetadata({ params }: IProps): Promise<Metadata> {
   const { id } = await params;
   const product = await getProductDetails(id);
-  if (!product) return { title: "Product Not Found | FreshCart" };
+  if (!product) return { title: "Product Not Found | Vendora" };
 
   const price = (product.priceAfterDiscount ?? product.price).toLocaleString();
   const description = toDescription(
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: IProps): Promise<Metadata> {
   const url = `/products/${id}`;
 
   return {
-    title: `${product.title} | FreshCart`,
+    title: `${product.title} | Vendora`,
     description,
     alternates: { canonical: url },
     openGraph: {
@@ -128,7 +128,7 @@ const RenderDesign = async ({ params }: IProps) => {
 
       <section className="container mx-auto px-4 pb-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
-          <div className="lg:sticky lg:top-24 lg:w-1/3 lg:self-start xl:w-1/4">
+          <div className="lg:sticky lg:top-24 xl:top-36 lg:w-1/3 lg:self-start xl:w-1/4">
             <ProductGallery images={images} title={product.title} />
           </div>
 
@@ -174,10 +174,10 @@ const RenderDesign = async ({ params }: IProps) => {
 
             <div className="mb-6">
               {stock > 0 ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-green-50 px-3 py-1.5 text-sm text-green-700">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-sm text-emerald-700">
                   <span className="relative flex size-2">
-                    <span className="absolute size-full rounded-full bg-green-500 opacity-75 motion-safe:animate-ping" />
-                    <span className="relative size-2 rounded-full bg-green-500" />
+                    <span className="absolute size-full rounded-full bg-emerald-500 opacity-75 motion-safe:animate-ping" />
+                    <span className="relative size-2 rounded-full bg-emerald-500" />
                   </span>
                   In Stock
                 </span>

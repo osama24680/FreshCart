@@ -78,7 +78,7 @@ const SignupPage = () => {
 
       // Full page load: the layout (Navbar counts) must redraw for the new user
       navigateWithToast("/", {
-        message: "Account created! Welcome to FreshCart 🎉",
+        message: "Account created! Welcome to Vendora 🎉",
       });
     } catch {
       toast.error("Something went wrong. Please try again.", { id: "auth" });
@@ -87,23 +87,23 @@ const SignupPage = () => {
 
   return (
     <main className="py-4">
-      <div className="container mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 lg:min-h-[calc(100dvh-113px-2rem)] lg:grid-cols-2 lg:gap-12">
-        <div className="lg:sticky lg:top-24 lg:self-start">
+      <div className="container mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 lg:min-h-[calc(100dvh-116px-2rem)] xl:min-h-[calc(100dvh-164px-2rem)] lg:grid-cols-2 lg:gap-12">
+        <div className="lg:sticky lg:top-24 xl:top-36 lg:self-start">
           <div>
-            <h1 className="text-4xl font-bold text-gray-800">
-              Welcome to <span className="text-primary-600">FreshCart</span>
+            <h1 className="text-4xl font-extrabold text-gray-900">
+              Welcome to <span className="text-primary-600">Vendora</span>
             </h1>
             <p className="mt-2 mb-4 text-xl text-gray-700">
-              Join thousands of happy customers who enjoy fresh groceries
-              delivered right to their doorstep.
+              Join thousands of shoppers who get the brands they love,
+              at honest prices, delivered fast.
             </p>
           </div>
 
           <ul className="my-8 space-y-6">
             {features.map(({ Icon, title, text }) => (
               <li key={title} className="group flex items-start gap-4">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary-200 text-primary-600 transition-all duration-300 group-hover:rotate-6 group-hover:bg-primary-600 group-hover:text-white">
-                  <Icon className="size-5 fill-current" aria-hidden="true" />
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gray-900 text-white transition-all duration-300 group-hover:bg-primary-500 motion-safe:group-hover:-rotate-6">
+                  <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <div>
                   <h2 className="text-lg font-semibold text-gray-800">
@@ -115,7 +115,7 @@ const SignupPage = () => {
             ))}
           </ul>
 
-          <figure className="rounded-md bg-white p-4 shadow-sm transition-shadow duration-300 hover:shadow-lg lg:[@media(max-height:720px)]:hidden">
+          <figure className="rounded-3xl bg-white p-5 ring-1 ring-gray-200/70 transition-shadow duration-300 hover:shadow-lift lg:[@media(max-height:720px)]:hidden">
             <figcaption className="mb-4 flex items-center gap-4">
               <Image
                 src="/images/review-author.png"
@@ -130,19 +130,19 @@ const SignupPage = () => {
               </div>
             </figcaption>
             <blockquote className="text-gray-600 italic">
-              &quot;FreshCart has transformed my shopping experience. The
+              &quot;Vendora has transformed my shopping experience. The
               quality of the products is outstanding, and the delivery is always
               on time. Highly recommend!&quot;
             </blockquote>
           </figure>
         </div>
 
-        <div className="flex flex-col rounded-2xl bg-white px-6 py-4 shadow-lg lg:[@media(max-height:720px)]:py-2.5">
+        <div className="flex flex-col rounded-3xl bg-white px-6 py-4 ring-1 ring-gray-200/70 shadow-soft lg:[@media(max-height:720px)]:py-2.5">
           <h2 className="text-center text-2xl font-semibold text-gray-800 lg:[@media(min-height:850px)]:text-3xl">
             Create Your Account
           </h2>
           <p className="text-center text-sm text-gray-700 lg:[@media(min-height:850px)]:text-base">
-            Start your fresh journey with us today
+            Your next favourite thing is a few clicks away
           </p>
 
           <div className="mt-3 flex gap-2 lg:[@media(max-height:720px)]:mt-1.5">

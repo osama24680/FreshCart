@@ -4,7 +4,7 @@ import { GitCompareArrows } from "lucide-react";
 import CompareTable from "./CompareTable";
 
 export const metadata: Metadata = {
-  title: "Compare Products | FreshCart",
+  title: "Compare Products | Vendora",
   description: "Compare products side by side: price, rating, stock and more",
 };
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ComparePage() {
   return (
     <main className="min-h-screen bg-gray-50/60">
-      <section className="relative overflow-hidden bg-linear-to-br from-primary-600 via-primary-500 to-primary-400 text-white">
+      <section className="page-hero relative overflow-hidden text-white">
         <span
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-[10%] size-72 rounded-full bg-white/10 blur-3xl"

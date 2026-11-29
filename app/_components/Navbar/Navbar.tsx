@@ -1,12 +1,14 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ChevronDown,
   Headset,
   Heart,
+  LayoutGrid,
   Package,
-  ShoppingCart,
+  ShoppingBag,
+  Zap,
 } from "lucide-react";
+import Logo from "../Logo/Logo";
 import CategoryMenu from "./CategoryMenu";
 import MobileMenu from "./MobileMenu";
 import { navLinks } from "./navLinks";
@@ -17,110 +19,51 @@ import CartCount from "./CartCount";
 import OrdersCount from "./OrdersCount";
 import { Suspense } from "react";
 
+const iconLink =
+  "group relative flex size-11 items-center justify-center rounded-xl text-gray-600 transition-all duration-300 hover:bg-gray-100 hover:text-gray-900";
+
+// Two-tier header: tier 1 = logo, search and actions; tier 2 (desktop) =
+// a navigation rail with the category menu on the left and perks on the right.
 const Navbar = () => {
   return (
-    <header className="sticky top-0 z-40 shadow-sm">
+    <header className="sticky top-0 z-40">
       {/* The blur lives on its own layer: on the header itself it would trap
           the mobile drawer's position:fixed inside the header's height. */}
       <span
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-white/90 backdrop-blur-md supports-backdrop-filter:bg-white/80"
+        className="absolute inset-0 -z-10 border-b border-gray-200/70 bg-white/90 backdrop-blur-md supports-backdrop-filter:bg-white/80"
       />
-      <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-between gap-4 lg:h-18 lg:gap-8">
-          <Link href="/" className="shrink-0">
-            <Image
-              src="/images/freshcart-logo.svg"
-              alt="FreshCart"
-              width={160}
-              height={31}
-              preload
-              className="h-6 w-auto lg:h-8"
-            />
+      <div className="container">
+        <div className="flex h-16 items-center justify-between gap-4 lg:h-20 lg:gap-10">
+          <Link href="/" aria-label="Vendora home" className="shrink-0">
+            <Logo />
           </Link>
 
           <SearchBar />
 
-          <nav className="hidden items-center gap-6 xl:flex" aria-label="Main">
-            {navLinks.map((link) =>
-              link.label === "Categories" ? (
-                <div key={link.href} className="group relative">
-                  <button
-                    type="button"
-                    aria-haspopup="true"
-                    className="flex items-center gap-1.5 py-2 font-medium text-gray-700 transition-colors hover:text-primary-600"
-                  >
-                    Categories
-                    <ChevronDown className="size-2.5 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" />
-                  </button>
-                  <div className="invisible absolute top-full left-0 pt-1 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                    <div className="min-w-50 rounded-xl border border-gray-100 bg-white py-2 shadow-xl">
-                      <CategoryMenu />
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="group/nav relative py-2 font-medium text-gray-700 transition-colors hover:text-primary-600"
-                >
-                  {link.label}
-                  {/* Underline that grows out from the centre */}
-                  <span className="absolute bottom-0.5 left-1/2 h-0.5 w-0 -translate-x-1/2 rounded-full bg-primary-600 transition-all duration-300 group-hover/nav:w-full" />
-                </Link>
-              ),
-            )}
-          </nav>
-
-          <div className="flex items-center gap-1 lg:gap-2">
-            <Link
-              href="/contact"
-              className="mr-2 hidden items-center gap-2 border-r border-gray-200 pr-3 transition-opacity hover:opacity-80 lg:flex"
-            >
-              <span className="flex size-10 items-center justify-center rounded-full bg-primary-50">
-                <Headset className="size-4 text-primary-600" />
-              </span>
-              <span className="text-xs">
-                <span className="block text-gray-500">Support</span>
-                <span className="block font-semibold text-gray-700">
-                  24/7 Help
-                </span>
-              </span>
-            </Link>
-
-            <Link
-              href="/wishlist"
-              title="Wishlist"
-              aria-label="Wishlist"
-              className="group relative rounded-full p-2.5 transition-colors hover:bg-gray-100"
-            >
-              <Heart className="size-5 text-gray-500 transition-all group-hover:scale-110 group-hover:fill-red-500 group-hover:text-red-500" />
+          <div className="flex items-center gap-1">
+            <Link href="/wishlist" title="Wishlist" aria-label="Wishlist" className={iconLink}>
+              <Heart className="size-5 transition-all group-hover:scale-110 group-hover:fill-primary-500 group-hover:text-primary-500" />
               {/* fallback null: the heart shows right away, the number joins when ready */}
               <Suspense fallback={null}>
                 <WishlistCount />
+              </Suspense>
+            </Link>
+            <Link href="/allorders" title="My Orders" aria-label="My Orders" className={iconLink}>
+              <Package className="size-5 transition-all group-hover:-translate-y-0.5" />
+              <Suspense fallback={null}>
+                <OrdersCount />
               </Suspense>
             </Link>
             <Link
               href="/cart"
               title="Cart"
               aria-label="Cart"
-              className="group relative rounded-full p-2.5 transition-colors hover:bg-gray-100"
+              className="group relative ml-1 flex size-11 items-center justify-center rounded-xl bg-gray-900 text-white shadow-lg shadow-gray-900/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-600 hover:shadow-primary-600/30"
             >
-              <ShoppingCart className="size-5 text-gray-500 transition-all group-hover:-rotate-12 group-hover:text-primary-600" />
+              <ShoppingBag className="size-5 transition-transform group-hover:-rotate-8" />
               <Suspense fallback={null}>
                 <CartCount />
-              </Suspense>
-            </Link>
-            <Link
-              href="/allorders"
-              title="My Orders"
-              aria-label="My Orders"
-              className="group relative rounded-full p-2.5 transition-colors hover:bg-gray-100"
-            >
-              <Package className="size-5 text-gray-500 transition-all group-hover:-translate-y-0.5 group-hover:text-blue-600" />
-              <Suspense fallback={null}>
-                <OrdersCount />
               </Suspense>
             </Link>
 
@@ -146,6 +89,58 @@ const Navbar = () => {
                 </Suspense>
               }
             />
+          </div>
+        </div>
+      </div>
+
+      {/* Tier 2: navigation rail (desktop) */}
+      <div className="hidden border-t border-gray-100 xl:block">
+        <div className="container flex h-12 items-center justify-between">
+          <nav className="flex items-center gap-2" aria-label="Main">
+            {navLinks.map((link) =>
+              link.label === "Categories" ? (
+                <div key={link.href} className="group relative order-first mr-4">
+                  <button
+                    type="button"
+                    aria-haspopup="true"
+                    className="flex h-9 items-center gap-2 rounded-lg bg-primary-50 px-3.5 text-sm font-semibold text-primary-700 transition-colors hover:bg-primary-100"
+                  >
+                    <LayoutGrid className="size-4" />
+                    Browse Categories
+                    <ChevronDown className="size-3.5 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" />
+                  </button>
+                  <div className="invisible absolute top-full left-0 pt-2 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <div className="min-w-56 rounded-2xl border border-gray-100 bg-white p-2 shadow-lift">
+                      <CategoryMenu />
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="group/nav relative rounded-lg px-3 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50 hover:text-gray-900"
+                >
+                  {link.label}
+                  {/* Coral dot that pops under the hovered link */}
+                  <span className="absolute -bottom-0.5 left-1/2 size-1 -translate-x-1/2 scale-0 rounded-full bg-primary-500 transition-transform duration-300 motion-safe:group-hover/nav:scale-100" />
+                </Link>
+              ),
+            )}
+          </nav>
+
+          <div className="flex items-center gap-6 text-sm text-gray-500">
+            <span className="flex items-center gap-2">
+              <Zap className="size-4 text-primary-500" />
+              Same-day delivery in Cairo
+            </span>
+            <Link
+              href="/contact"
+              className="flex items-center gap-2 transition-colors hover:text-gray-900"
+            >
+              <Headset className="size-4 text-iris-500" />
+              24/7 Support
+            </Link>
           </div>
         </div>
       </div>

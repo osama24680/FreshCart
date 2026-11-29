@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 // Shared SEO bits. A page's `openGraph` REPLACES the layout's (it doesn't merge),
 // so pages that set their own spread `baseOpenGraph` to keep the site name etc.
 
-export const siteName = "FreshCart";
+export const siteName = "Vendora";
 
 // Full site address: links and images in a shared preview must be absolute.
 // NEXTAUTH_URL is already the site address (.env.local / hosting settings).

@@ -1,4 +1,4 @@
-import Carousel from "./_components/Carousel/Carousel";
+import Hero from "./_components/Hero/Hero";
 import DealBanners from "./_components/DealBanners/DealBanners";
 import FeaturedProducts from "./_components/FeaturedProducts/FeaturedProducts";
 import Newsletter from "./_components/Newsletter/Newsletter";
@@ -9,9 +9,9 @@ export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <main>
       <h1 className="sr-only">
-        FreshCart: fresh groceries and everyday essentials
+        Vendora: fashion, electronics and everyday essentials
       </h1>
-      <Carousel />
+      <Hero />
       <PromoCards />
       <ShopByCategory />
       <DealBanners />

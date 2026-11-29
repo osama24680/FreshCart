@@ -9,7 +9,7 @@ import AddAddress from "./AddAddress";
 import DeleteAddress from "./DeleteAddress";
 
 export const metadata: Metadata = {
-  title: "My Addresses | FreshCart",
+  title: "My Addresses | Vendora",
   ...privatePage,
 };
 

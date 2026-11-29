@@ -158,7 +158,7 @@ const ProductFilters = ({
         aria-label="Filters"
         className={cn(
           "fixed inset-y-0 left-0 z-50 w-80 max-w-[85vw] overflow-y-auto bg-white p-5 shadow-2xl transition-transform duration-300",
-          "lg:sticky lg:top-28 lg:z-auto lg:w-auto lg:max-w-none lg:translate-x-0 lg:overflow-visible lg:rounded-2xl lg:border lg:border-gray-100 lg:shadow-sm",
+          "lg:sticky lg:top-28 xl:top-36 lg:z-auto lg:w-auto lg:max-w-none lg:translate-x-0 lg:overflow-visible lg:rounded-2xl lg:border lg:border-gray-100 lg:shadow-sm",
           open ? "translate-x-0" : "-translate-x-full",
           isPending && "pointer-events-none",
         )}

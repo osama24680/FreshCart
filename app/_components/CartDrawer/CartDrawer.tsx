@@ -124,7 +124,7 @@ const CartDrawer = () => {
             <div className="h-1.5 overflow-hidden rounded-full bg-primary-100">
               <div
                 style={{ width: `${progress}%` }}
-                className="h-full rounded-full bg-linear-to-r from-primary-500 to-emerald-500 transition-[width] duration-700 ease-out"
+                className="h-full rounded-full bg-linear-to-r from-primary-500 to-primary-400 transition-[width] duration-700 ease-out"
               />
             </div>
           </div>

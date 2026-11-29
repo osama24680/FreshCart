@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Lock, Mail, ShieldCheck } from "lucide-react";
 import ForgotPasswordFlow from "./ForgotPasswordFlow";
 
-export const metadata: Metadata = { title: "Forgot Password | FreshCart" };
+export const metadata: Metadata = { title: "Forgot Password | Vendora" };
 
 const badges = [
   { Icon: Mail, label: "Email Verification" },
@@ -14,10 +14,10 @@ const ForgotPasswordPage = () => {
   return (
     <main className="py-4">
       {/* Same full-height two-column layout as the login page */}
-      <div className="container mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 lg:min-h-[calc(100dvh-113px-2rem)] lg:grid-cols-2">
+      <div className="container mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 lg:min-h-[calc(100dvh-116px-2rem)] xl:min-h-[calc(100dvh-164px-2rem)] lg:grid-cols-2">
         {/* Illustration (Figma): lock tile with an envelope and a shield floating around it */}
         <div className="hidden space-y-6 text-center lg:block">
-          <div className="relative flex h-96 items-center justify-center overflow-hidden rounded-2xl bg-linear-to-br from-primary-50 to-gray-50 shadow-lg">
+          <div className="relative flex h-96 items-center justify-center overflow-hidden rounded-3xl bg-linear-to-br from-primary-50 via-white to-iris-50 ring-1 ring-gray-200/70">
             <span
               aria-hidden="true"
               className="absolute top-8 left-8 size-24 rounded-full bg-primary-100/60"

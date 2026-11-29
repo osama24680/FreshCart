@@ -11,7 +11,7 @@ const NavUser = () => {
     return (
       <span
         aria-hidden="true"
-        className="ml-2 hidden h-10 w-28 animate-pulse rounded-full bg-gray-100 lg:block"
+        className="ml-2 hidden h-11 w-28 animate-pulse rounded-xl bg-gray-100 lg:block"
       />
     );
   }
@@ -20,7 +20,7 @@ const NavUser = () => {
     return (
       <Link
         href="/login"
-        className="ml-2 hidden items-center gap-2 rounded-full bg-primary-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-primary-600/20 transition-all hover:-translate-y-0.5 hover:bg-primary-700 hover:shadow-lg hover:shadow-primary-600/30 lg:flex"
+        className="ml-2 hidden items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-800 transition-all hover:-translate-y-0.5 hover:border-gray-900 hover:shadow-soft lg:flex"
       >
         <User className="size-3" />
         Sign In
@@ -42,9 +42,9 @@ const NavUser = () => {
       <button
         type="button"
         aria-haspopup="true"
-        className="flex items-center gap-2 rounded-full border border-gray-200 py-1 pr-3 pl-1 text-sm font-semibold text-gray-700 transition-all hover:border-primary-300 hover:bg-primary-50"
+        className="flex items-center gap-2 rounded-xl border border-gray-200 py-1 pr-3 pl-1 text-sm font-semibold text-gray-700 transition-all hover:border-primary-300 hover:bg-primary-50"
       >
-        <span className="flex size-8 items-center justify-center rounded-full bg-primary-600 text-white uppercase transition-transform group-hover:scale-105">
+        <span className="flex size-8 items-center justify-center rounded-lg bg-linear-to-br from-primary-500 to-primary-700 font-heading text-white uppercase transition-transform group-hover:scale-105">
           {name[0]}
         </span>
         {firstName}
@@ -52,7 +52,7 @@ const NavUser = () => {
       </button>
 
       <div className="invisible absolute top-full right-0 pt-2 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-        <div className="min-w-56 rounded-xl border border-gray-100 bg-white p-2 shadow-xl">
+        <div className="min-w-56 rounded-2xl border border-gray-100 bg-white p-2 shadow-lift">
           <div className="border-b border-gray-100 px-3 pt-1 pb-3">
             <p className="font-semibold text-gray-800">{name}</p>
             <p className="truncate text-xs text-gray-500">

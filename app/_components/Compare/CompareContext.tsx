@@ -4,7 +4,7 @@ import { MAX_COMPARE, type ICompareItem } from "./compareItem";
 
 // ===== A tiny store in localStorage, so the list survives a refresh =====
 // useSyncExternalStore reads it; every change tells the listeners to re-read.
-const KEY = "freshcart-compare";
+const KEY = "vendora-compare";
 const EMPTY: ICompareItem[] = [];
 const listeners = new Set<() => void>();
 let cache: ICompareItem[] | null = null;

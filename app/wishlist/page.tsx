@@ -12,7 +12,7 @@ import NoItems from "../_components/NoItems/NoItems";
 import RemoveFromWishlist from "../_components/Wishlist/RemoveFromWishlist";
 
 export const metadata: Metadata = {
-  title: "My Wishlist | FreshCart",
+  title: "My Wishlist | Vendora",
   ...privatePage,
 };
 

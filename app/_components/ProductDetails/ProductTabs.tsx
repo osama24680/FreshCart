@@ -36,9 +36,9 @@ const policies = [
   {
     Icon: RotateCcw,
     title: "Returns & Refunds",
-    box: "from-emerald-50 to-emerald-100",
-    circle: "bg-emerald-600",
-    check: "text-emerald-600",
+    box: "from-iris-50 to-iris-100",
+    circle: "bg-iris-600",
+    check: "text-iris-600",
     items: [
       "14-day hassle-free returns",
       "Full refund or exchange available",

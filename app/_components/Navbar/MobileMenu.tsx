@@ -1,7 +1,7 @@
 "use client";
 import { navigateWithToast } from "@/app/_components/AppToaster/flashToast";
 import { useEffect, useState, type ReactNode } from "react";
-import Image from "next/image";
+import Logo from "../Logo/Logo";
 import Link from "next/link";
 import Form from "next/form";
 import { signOut, useSession } from "next-auth/react";
@@ -65,7 +65,7 @@ const MobileMenu = ({
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen(true)}
-        className="ml-1 flex size-10 items-center justify-center rounded-full bg-primary-600 text-white transition-colors hover:bg-primary-700 xl:hidden"
+        className="ml-1 flex size-10 items-center justify-center rounded-xl bg-gray-900 text-white transition-colors hover:bg-primary-600 xl:hidden"
       >
         <Menu className="size-4.5" />
       </button>
@@ -89,13 +89,7 @@ const MobileMenu = ({
           }`}
         >
           <div className="flex items-center justify-between border-b border-gray-100 bg-gray-50/50 p-4">
-            <Image
-              src="/images/freshcart-logo.svg"
-              alt="FreshCart"
-              width={160}
-              height={31}
-              className="h-8 w-auto"
-            />
+            <Logo className="[&_svg]:size-8 [&>span]:text-xl" />
             <button
               type="button"
               aria-label="Close menu"

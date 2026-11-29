@@ -9,7 +9,7 @@ import NoItems from "../_components/NoItems/NoItems";
 import OrderCard from "./OrderCard";
 
 export const metadata: Metadata = {
-  title: "My Orders | FreshCart",
+  title: "My Orders | Vendora",
   ...privatePage,
 };
 

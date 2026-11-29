@@ -1,4 +1,5 @@
 "use client";
+import Logo from "@/app/_components/Logo/Logo";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -421,11 +422,9 @@ const ForgotPasswordFlow = () => {
   const { title, text } = titles[step];
 
   return (
-    <div className="rounded-2xl bg-white p-8 shadow-xl lg:p-12">
+    <div className="rounded-3xl bg-white p-8 ring-1 ring-gray-200/70 shadow-soft lg:p-12">
       <div className="mb-6 text-center">
-        <p className="mb-4 text-3xl font-bold text-primary-600">
-          Fresh<span className="text-gray-800">Cart</span>
-        </p>
+        <Logo className="mb-6" />
         <h1 className="mb-2 text-2xl font-bold text-gray-800">{title}</h1>
         <p className="text-gray-600">{text(email)}</p>
       </div>

@@ -40,22 +40,22 @@ export async function generateMetadata({
   // Search results change all the time: show them, but don't let Google index them
   if (q)
     return {
-      title: `Search: ${q} | FreshCart`,
+      title: `Search: ${q} | Vendora`,
       robots: { index: false, follow: true },
     };
   // Exactly one category: its name in the tab. Otherwise "All Products"
   if (categories.length !== 1)
     return {
-      title: "All Products | FreshCart",
+      title: "All Products | Vendora",
       description:
-        "Browse every product on FreshCart: filter by category, brand and price, and sort by price, rating or best sellers.",
+        "Browse every product on Vendora: filter by category, brand and price, and sort by price, rating or best sellers.",
     };
 
   const category = (await getCategories()).find((c) => c._id === categories[0]);
   return {
-    title: `${category?.name ?? "Category Not Found"} | FreshCart`,
+    title: `${category?.name ?? "Category Not Found"} | Vendora`,
     description: category
-      ? `Shop ${category.name} on FreshCart: top brands, great prices and fast delivery.`
+      ? `Shop ${category.name} on Vendora: top brands, great prices and fast delivery.`
       : undefined,
   };
 }
@@ -152,8 +152,8 @@ const RenderDesign = async ({ searchParams }: IProps) => {
 
   return (
     <main className="min-h-screen bg-gray-50/60">
-      {/* ===== Header (Figma: green gradient, breadcrumb, icon + title) ===== */}
-      <section className="relative overflow-hidden bg-linear-to-br from-primary-600 via-primary-500 to-primary-400 text-white">
+      {/* ===== Header: ink "page-hero" card with breadcrumb, icon + title ===== */}
+      <section className="page-hero relative overflow-hidden text-white">
         {/* Soft light circles for depth */}
         <span
           aria-hidden="true"
@@ -373,7 +373,7 @@ const RenderDesign = async ({ searchParams }: IProps) => {
               </p>
               <Link
                 href={filtered ? "/products" : "/"}
-                className="rounded-full bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-600/25 transition-all hover:-translate-y-0.5 hover:bg-primary-700"
+                className="rounded-xl bg-primary-600 px-6 py-3 font-semibold text-white shadow-lg shadow-primary-600/25 transition-all hover:-translate-y-0.5 hover:bg-primary-700"
               >
                 {filtered ? "Clear Filters" : "Back to Home"}
               </Link>

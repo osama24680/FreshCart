@@ -22,7 +22,7 @@ import Loading from "../_components/Loading/Loading";
 import NoItems from "../_components/NoItems/NoItems";
 
 export const metadata: Metadata = {
-  title: "Shopping Cart | FreshCart",
+  title: "Shopping Cart | Vendora",
   ...privatePage,
 };
 
@@ -124,7 +124,7 @@ const CartItem = ({ item }: { item: ICartItem }) => {
   );
 };
 
-// ===== Order summary card (Figma: green header, free shipping, totals, checkout) =====
+// ===== Order summary card (ink header, free shipping, totals, checkout) =====
 const OrderSummary = ({
   itemsCount,
   subtotal,
@@ -137,8 +137,8 @@ const OrderSummary = ({
   const progress = Math.min(100, (subtotal / FREE_SHIPPING_FROM) * 100);
 
   return (
-    <aside className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm lg:sticky lg:top-28">
-      <div className="bg-linear-to-br from-primary-600 to-primary-500 px-6 py-5 text-white">
+    <aside className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm lg:sticky lg:top-28 xl:top-36">
+      <div className="bg-gray-950 px-6 py-5 text-white">
         <h2 className="flex items-center gap-2 text-lg font-bold">
           <ShoppingBag className="size-5" aria-hidden="true" />
           Order Summary
@@ -300,7 +300,7 @@ const RenderDesign = async () => {
           <NoItems
             icon={ShoppingCart}
             title="Your cart is empty"
-            description="Looks like you haven't added anything yet. Fresh picks are waiting for you."
+            description="Looks like you haven't added anything yet. Great finds are waiting for you."
             action={{ label: "Start Shopping", href: "/products" }}
           />
         ) : (

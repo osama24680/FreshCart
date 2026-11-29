@@ -7,7 +7,7 @@ import ProfileNav from "./ProfileNav";
 const ProfileLayout = ({ children }: LayoutProps<"/profile">) => {
   return (
     <main className="min-h-screen bg-gray-50/60">
-      <section className="relative overflow-hidden bg-linear-to-br from-primary-600 via-primary-500 to-primary-400 text-white">
+      <section className="page-hero relative overflow-hidden text-white">
         <span
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-[10%] size-72 rounded-full bg-white/10 blur-3xl"

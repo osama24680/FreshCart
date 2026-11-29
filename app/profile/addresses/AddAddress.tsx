@@ -92,7 +92,7 @@ const AddAddress = () => {
             onClick={(e) => e.stopPropagation()}
             className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-white shadow-2xl animate-in slide-in-from-bottom-8 sm:rounded-2xl sm:zoom-in-95 sm:slide-in-from-bottom-0"
           >
-            <div className="flex items-center justify-between bg-linear-to-br from-primary-600 to-primary-500 px-6 py-4 text-white">
+            <div className="flex items-center justify-between bg-gray-950 px-6 py-4 text-white">
               <div className="flex items-center gap-3">
                 <span className="flex size-10 items-center justify-center rounded-xl bg-white/20">
                   <MapPin className="size-5" aria-hidden="true" />
