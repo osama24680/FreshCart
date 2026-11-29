@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Exo } from "next/font/google";
 import AnnouncementBar from "./_components/AnnouncementBar/AnnouncementBar";
@@ -45,7 +46,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <Features />
           <Footer />
-          <CompareBar />
+          {/* CompareBar reads the URL (usePathname): with cacheComponents that
+              must sit in <Suspense>, or the build can't prerender the pages */}
+          <Suspense fallback={null}>
+            <CompareBar />
+          </Suspense>
           <CartDrawer />
           <AppToaster />
         </Providers>
