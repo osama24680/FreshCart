@@ -6,17 +6,33 @@ import Footer from "./_components/Footer/Footer";
 import Navbar from "./_components/Navbar/Navbar";
 import AppToaster from "./_components/AppToaster/AppToaster";
 import CompareBar from "./_components/Compare/CompareBar";
+import CartDrawer from "./_components/CartDrawer/CartDrawer";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import Providers from "./_components/Providers";
+import { baseOpenGraph, siteName, siteUrl } from "./seo";
 const exo = Exo({
   variable: "--font-exo",
   subsets: ["latin"],
 });
 
+const description =
+  "Shop fashion, electronics and everyday essentials from top brands, with great prices and fast delivery.";
+
+// Defaults for every page. app/opengraph-image.tsx adds the share image.
 export const metadata: Metadata = {
-  title: "FreshCart",
-  description: "Fresh groceries and everyday essentials delivered to your door",
+  metadataBase: siteUrl, // turns "/opengraph-image" into a full https://... link
+  title: "FreshCart | Shop Smarter, Live Fresher",
+  description,
+  applicationName: siteName,
+  keywords: ["online shopping", "fashion", "electronics", "Egypt", "FreshCart"],
+  openGraph: {
+    ...baseOpenGraph,
+    title: "FreshCart | Shop Smarter, Live Fresher",
+    description,
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Features />
           <Footer />
           <CompareBar />
+          <CartDrawer />
           <AppToaster />
         </Providers>
       </body>

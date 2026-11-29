@@ -17,6 +17,7 @@ import { getWishlistIds } from "@/api/actions/wishlist.actions";
 import ProductTabs from "@/app/_components/ProductDetails/ProductTabs";
 import Rating from "@/app/_components/Rating/Rating";
 import SimilarProducts from "@/app/_components/ProductDetails/SimilarProducts";
+import { baseOpenGraph, toDescription } from "@/app/seo";
 
 interface IProps {
   params: Promise<{ id: string }>;
@@ -40,10 +41,31 @@ const parseSpecs = (description: string) => {
   return isTable ? rows : null;
 };
 
+// Title, description and the PRODUCT photo when the link is shared
 export async function generateMetadata({ params }: IProps): Promise<Metadata> {
   const { id } = await params;
   const product = await getProductDetails(id);
-  return { title: `${product?.title ?? "Product Not Found"} | FreshCart` };
+  if (!product) return { title: "Product Not Found | FreshCart" };
+
+  const price = (product.priceAfterDiscount ?? product.price).toLocaleString();
+  const description = toDescription(
+    `${price} EGP · ${product.brand?.name ?? product.category.name}. ${product.description}`,
+  );
+  const url = `/products/${id}`;
+
+  return {
+    title: `${product.title} | FreshCart`,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      ...baseOpenGraph,
+      title: product.title,
+      description,
+      url,
+      images: [{ url: product.imageCover, alt: product.title }],
+    },
+    twitter: { card: "summary_large_image", images: [product.imageCover] },
+  };
 }
 
 const RenderDesign = async ({ params }: IProps) => {

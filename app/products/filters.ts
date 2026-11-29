@@ -11,6 +11,7 @@ export interface IProductFilters {
   maxPrice?: number;
   sort?: string;
   page: number;
+  view?: "list"; // grid is the default, so only list goes in the URL
 }
 
 export type RawSearchParams = Record<string, string | string[] | undefined>;
@@ -48,6 +49,7 @@ export function parseFilters(params: RawSearchParams): IProductFilters {
       ? sort
       : undefined,
     page: Number.isInteger(page) && page >= 1 ? page : 1,
+    view: toArray(params.view)[0] === "list" ? "list" : undefined,
   };
 }
 
@@ -64,6 +66,7 @@ export function filtersToHref(
   if (filters.maxPrice) query.set("maxPrice", String(filters.maxPrice));
   if (filters.sort) query.set("sort", filters.sort);
   if (filters.page > 1) query.set("page", String(filters.page));
+  if (filters.view) query.set("view", filters.view);
   const queryString = query.toString();
   return queryString ? `${basePath}?${queryString}` : basePath;
 }

@@ -1,6 +1,7 @@
 "use server";
 import { getApiToken } from "@/app/_components/utilities";
 import { baseURL } from "../constants";
+import { cleanPrice } from "../cleanPrice";
 import { IProduct } from "@/interfaces";
 
 export const getWishlistItems = async (): Promise<IProduct[]> => {
@@ -12,7 +13,7 @@ export const getWishlistItems = async (): Promise<IProduct[]> => {
     },
   });
   const data = await response.json();
-  return data.data;
+  return data.data?.map(cleanPrice);
 };
 
 export const getWishlistIds = async (): Promise<string[]> => {

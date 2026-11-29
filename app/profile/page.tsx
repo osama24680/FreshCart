@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { privatePage } from "@/app/seo";
 import { connection } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/next-auth/authOptions";
@@ -7,7 +8,10 @@ import Loading from "../_components/Loading/Loading";
 import PasswordForm from "./PasswordForm";
 import ProfileForm from "./ProfileForm";
 
-export const metadata: Metadata = { title: "Account Settings | FreshCart" };
+export const metadata: Metadata = {
+  title: "Account Settings | FreshCart",
+  ...privatePage,
+};
 
 const RenderDesign = async () => {
   // The session is per user and per request: never prerender it

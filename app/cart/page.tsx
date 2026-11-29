@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { privatePage } from "@/app/seo";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -20,7 +21,10 @@ import ClearCart from "../_components/Cart/ClearCart";
 import Loading from "../_components/Loading/Loading";
 import NoItems from "../_components/NoItems/NoItems";
 
-export const metadata: Metadata = { title: "Shopping Cart | FreshCart" };
+export const metadata: Metadata = {
+  title: "Shopping Cart | FreshCart",
+  ...privatePage,
+};
 
 const FREE_SHIPPING_FROM = 500;
 

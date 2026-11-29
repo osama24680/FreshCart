@@ -2,6 +2,7 @@ import "./setupNetwork";
 import { cacheLife } from "next/cache";
 import { IProduct, IProductDetails } from "../interfaces/index";
 import { baseURL } from "./constants";
+import { cleanPrice } from "./cleanPrice";
 import getProductDetails from "./productDetails.service";
 import { matchesSearch } from "../app/products/filters";
 
@@ -12,7 +13,7 @@ const fetchFeaturedProducts = async (): Promise<IProduct[]> => {
   const res = await fetch(`${baseURL}/api/v1/products?limit=40`);
   if (!res.ok) throw new Error(`Products request failed: ${res.status}`);
   const data = await res.json();
-  return data.data;
+  return data.data.map(cleanPrice);
 };
 
 // Throwing above keeps a failed request out of the cache
@@ -40,7 +41,7 @@ const fetchAllProducts = async (): Promise<IProduct[]> => {
     );
     if (!res.ok) throw new Error(`Products request failed: ${res.status}`);
     const json = await res.json();
-    products.push(...json.data);
+    products.push(...json.data.map(cleanPrice));
     numberOfPages = json.metadata.numberOfPages;
     page++;
   } while (page <= numberOfPages);
@@ -163,7 +164,7 @@ export const getProductsByCategory = async ({
   );
   if (!res.ok) throw new Error(` request failed: ${res.status}`);
   const data = await res.json();
-  return data.data;
+  return data.data.map(cleanPrice);
 };
 
 export default getFeaturedProducts;

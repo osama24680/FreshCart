@@ -3,15 +3,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ChevronRight,
-  PackageOpen,
-  Search,
-  SearchX,
-  X,
-} from "lucide-react";
+import { ChevronRight, PackageOpen, Search, SearchX, X } from "lucide-react";
 import getCategories from "@/api/categories.service";
 import getBrands from "@/api/brands.service";
+import { getWishlistIds } from "@/api/actions/wishlist.actions";
 import {
   getCatalog,
   getProductsPage,
@@ -20,6 +15,8 @@ import {
 import Loading from "../_components/Loading/Loading";
 import Pagination from "../_components/Pagination/Pagination";
 import ProductCard from "../_components/ProductCard/ProductCard";
+import ProductListItem from "../_components/ProductCard/ProductListItem";
+import ViewToggle from "./ViewToggle";
 import Reveal from "../_components/Reveal/Reveal";
 import ProductFilters from "./ProductFilters";
 import { getFacets } from "./facets";
@@ -40,13 +37,26 @@ export async function generateMetadata({
   searchParams,
 }: IProps): Promise<Metadata> {
   const { q, categories } = parseFilters(await searchParams);
-  if (q) return { title: `Search: ${q} | FreshCart` };
+  // Search results change all the time: show them, but don't let Google index them
+  if (q)
+    return {
+      title: `Search: ${q} | FreshCart`,
+      robots: { index: false, follow: true },
+    };
   // Exactly one category: its name in the tab. Otherwise "All Products"
-  if (categories.length !== 1) return { title: "All Products | FreshCart" };
+  if (categories.length !== 1)
+    return {
+      title: "All Products | FreshCart",
+      description:
+        "Browse every product on FreshCart: filter by category, brand and price, and sort by price, rating or best sellers.",
+    };
 
   const category = (await getCategories()).find((c) => c._id === categories[0]);
   return {
     title: `${category?.name ?? "Category Not Found"} | FreshCart`,
+    description: category
+      ? `Shop ${category.name} on FreshCart: top brands, great prices and fast delivery.`
+      : undefined,
   };
 }
 
@@ -93,10 +103,11 @@ const getChips = (
 const RenderDesign = async ({ searchParams }: IProps) => {
   const filters = parseFilters(await searchParams);
 
-  const [categories, brands, catalog] = await Promise.all([
+  const [categories, brands, catalog, wishlistIds] = await Promise.all([
     getCategories(),
     getBrands(),
     getCatalog(),
+    getWishlistIds(), // [] when signed out: the hearts start empty
   ]);
   // Only the options that have products (with counts), for the sidebar
   const facets = getFacets(catalog, filters, categories, brands);
@@ -226,8 +237,8 @@ const RenderDesign = async ({ searchParams }: IProps) => {
                 {filters.q
                   ? `${total} ${total === 1 ? "product" : "products"} found`
                   : category
-                  ? `Browse our ${category.name} collection`
-                  : "Explore our complete product collection"}
+                    ? `Browse our ${category.name} collection`
+                    : "Explore our complete product collection"}
               </p>
             </div>
           </div>
@@ -246,23 +257,26 @@ const RenderDesign = async ({ searchParams }: IProps) => {
         />
 
         <section className="min-w-0">
-          {/* Toolbar: count + sort */}
+          {/* Toolbar: view toggle + count + sort */}
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm text-gray-500">
-              {products.length ? (
-                <>
-                  Showing{" "}
-                  <span className="font-semibold text-gray-800">
-                    {from}–{to}
-                  </span>{" "}
-                  of{" "}
-                  <span className="font-semibold text-gray-800">{total}</span>{" "}
-                  products
-                </>
-              ) : (
-                "No products"
-              )}
-            </p>
+            <div className="flex items-center gap-4">
+              <ViewToggle filters={filters} />
+              <p className="text-sm text-gray-500">
+                {products.length ? (
+                  <>
+                    Showing{" "}
+                    <span className="font-semibold text-gray-800">
+                      {from}–{to}
+                    </span>{" "}
+                    of{" "}
+                    <span className="font-semibold text-gray-800">{total}</span>{" "}
+                    products
+                  </>
+                ) : (
+                  "No products"
+                )}
+              </p>
+            </div>
             <SortSelect filters={filters} />
           </div>
 
@@ -288,6 +302,7 @@ const RenderDesign = async ({ searchParams }: IProps) => {
                   categories: [],
                   brands: [],
                   sort: filters.sort,
+                  view: filters.view,
                   page: 1,
                 })}
                 scroll={false}
@@ -300,17 +315,33 @@ const RenderDesign = async ({ searchParams }: IProps) => {
 
           {products.length ? (
             <>
-              <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
-                {products.map((product, i) => (
-                  <Reveal
-                    key={product._id}
-                    delay={(i % 4) * 70}
-                    className="h-full"
-                  >
-                    <ProductCard product={product} />
-                  </Reveal>
-                ))}
-              </div>
+              {filters.view === "list" ? (
+                <div className="flex flex-col gap-3 sm:gap-4">
+                  {products.map((product, i) => (
+                    <Reveal key={product._id} delay={(i % 5) * 50}>
+                      <ProductListItem
+                        product={product}
+                        inWishlist={wishlistIds.includes(product._id)}
+                      />
+                    </Reveal>
+                  ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
+                  {products.map((product, i) => (
+                    <Reveal
+                      key={product._id}
+                      delay={(i % 4) * 70}
+                      className="h-full"
+                    >
+                      <ProductCard
+                        product={product}
+                        inWishlist={wishlistIds.includes(product._id)}
+                      />
+                    </Reveal>
+                  ))}
+                </div>
+              )}
 
               <Pagination
                 currentPage={currentPage}
@@ -335,10 +366,10 @@ const RenderDesign = async ({ searchParams }: IProps) => {
                 {filters.q
                   ? "Check the spelling, try a shorter word, or search by brand or category."
                   : category && chips.length === 1
-                  ? `We're restocking ${category.name}. Check back soon or explore other products.`
-                  : filtered
-                    ? "Try removing a filter or widening the price range."
-                    : "We couldn't load the products. Please try again in a moment."}
+                    ? `We're restocking ${category.name}. Check back soon or explore other products.`
+                    : filtered
+                      ? "Try removing a filter or widening the price range."
+                      : "We couldn't load the products. Please try again in a moment."}
               </p>
               <Link
                 href={filtered ? "/products" : "/"}

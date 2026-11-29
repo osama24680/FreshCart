@@ -26,8 +26,8 @@ const floatingIcons = [
 const destinations = [
   { label: "All Products", href: "/products", primary: true },
   { label: "Categories", href: "/categories" },
-  { label: "Today's Deals", href: "/deals" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Brands", href: "/brands" },
+  { label: "Wishlist", href: "/wishlist" },
 ];
 
 export default function NotFound() {

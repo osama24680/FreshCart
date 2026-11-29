@@ -43,14 +43,15 @@ E-commerce clone of the FreshCart design (Figma), built on the Route e-commerce 
 
 - `keyword` search does not work (always 0 results). Filters that work: `category[in]`, `brand[in]`, `price[gte]`/`price[lte]`, `sort`, `page`, `limit` (max 50 per page).
 - Price filter and sort use the **original** `price`, not `priceAfterDiscount`.
+- Some products have `priceAfterDiscount: 0` (= no discount). Every product fetch passes through `cleanPrice()` (`api/cleanPrice.ts`), which drops a sale price that isn't above 0 and below `price`.
 - Cart: `PUT /cart/:id` with body `{ count }` only works for a product already in the cart.
 - Addresses have no edit endpoint (delete + add).
 - Stripe checkout returns the user to `NEXTAUTH_URL` + `/allorders`.
 
-## Not done yet
+## Feature notes
 
-Grid/list toggle, cart drawer, wishlist heart in `ProductCard`, `error.tsx` pages, SEO/Open Graph.
-
-Compare: `CompareProvider` (in `Providers.tsx`) keeps up to 4 items in localStorage; `useCompare()` in client components; `toCompareItem` lives in the plain `compareItem.ts` so server components can call it.
-
-Note: `/products` filters, searches (`?q=`), sorts and paginates in code over the cached `fetchAllProducts()`, using the sale price (`priceAfterDiscount ?? price`).
+- `/products` filters, searches (`?q=`), sorts and paginates in code over the cached `fetchAllProducts()`, using the sale price (`priceAfterDiscount ?? price`). `?view=list` switches to `ProductListItem`.
+- `ProductCard` / `ProductListItem` take `inWishlist`: the page fetches `getWishlistIds()` and passes it.
+- Client state shared across the app uses Context in `Providers.tsx`: `CompareProvider` (up to 4 items in localStorage, `useCompare()`) and `CartDrawerProvider` (`useCartDrawer().open(id)` after add to cart). `toCompareItem` lives in the plain `compareItem.ts` so server components can call it.
+- Errors: `app/error.tsx` (inside the layout) and `app/global-error.tsx`. In Next 16 the prop is `retry` (not `reset`) and `error` is `unknown`.
+- SEO: shared helpers in `app/seo.ts`. A page's `openGraph` replaces the layout's, so spread `baseOpenGraph`. Pages for one user spread `privatePage` (noindex). Default share image: `app/opengraph-image.tsx`; product pages use the product photo.

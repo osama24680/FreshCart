@@ -6,6 +6,7 @@ import {
 import { useRouter } from "next/navigation";
 import { ReactNode } from "react";
 import toast from "react-hot-toast";
+import { useCartDrawer } from "./CartDrawer/CartDrawerContext";
 
 interface IProductProps {
   type: "button";
@@ -28,26 +29,22 @@ export function AddButton({
   disabled,
 }: IProductProps) {
   const router = useRouter();
+  const drawer = useCartDrawer();
 
   async function handleCart() {
     const toastId = toast.loading("Adding to cart...");
-    if (quantity) {
-      const result = await updateCartItemQuantity(quantity, productId);
-      if (result.ok) {
-        toast.success(`${quantity} items added to cart 🛒`, { id: toastId });
-        router.refresh(); // update the Navbar cart count
-      } else {
-        toast.error(result.message ?? "Could not add to cart", { id: toastId });
-      }
-    } else {
-      const result = await addProductToCart(productId);
-      if (result.ok) {
-        toast.success("Added to cart 🛒", { id: toastId });
-        router.refresh(); // update the Navbar cart count
-      } else {
-        toast.error(result.message ?? "Could not add to cart", { id: toastId });
-      }
+    const result = quantity
+      ? await updateCartItemQuantity(quantity, productId)
+      : await addProductToCart(productId);
+
+    if (!result.ok) {
+      toast.error(result.message ?? "Could not add to cart", { id: toastId });
+      return;
     }
+    // Success: the drawer slides in and shows it, no toast needed
+    toast.dismiss(toastId);
+    drawer.open(productId);
+    router.refresh(); // update the Navbar cart count
   }
   return (
     <button

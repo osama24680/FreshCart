@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Eye, Heart, Plus } from "lucide-react";
+import { Eye, Plus } from "lucide-react";
+import { AddButtonWishlist } from "../AddButtonWishlist";
 import { IProduct } from "@/interfaces";
 import CompareButton from "../Compare/CompareButton";
 import { toCompareItem } from "../Compare/compareItem";
@@ -10,8 +11,13 @@ import { AddButton } from "../AddButtonCart";
 const actionClass =
   "flex size-7 items-center justify-center rounded-full bg-white text-gray-600 shadow-sm transition-all duration-200 hover:scale-110 sm:size-8";
 
+interface IProps {
+  product: IProduct;
+  inWishlist?: boolean; // the page passes it, so the heart starts filled
+}
+
 // Same card as Featured Products, as its own component so any section can reuse it
-const ProductCard = ({ product }: { product: IProduct }) => {
+const ProductCard = ({ product, inWishlist = false }: IProps) => {
   const { priceAfterDiscount: salePrice, price } = product;
   const discount = salePrice ? Math.round((1 - salePrice / price) * 100) : 0;
   const href = `/products/${product._id}`;
@@ -37,14 +43,14 @@ const ProductCard = ({ product }: { product: IProduct }) => {
 
         {/* Slide in on hover for mouse users, always visible on touch */}
         <div className="absolute top-2 right-2 flex flex-col gap-1.5 transition-all duration-300 sm:top-3 sm:right-3 sm:gap-2 pointer-fine:translate-x-3 pointer-fine:opacity-0 pointer-fine:group-focus-within:translate-x-0 pointer-fine:group-focus-within:opacity-100 pointer-fine:group-hover:translate-x-0 pointer-fine:group-hover:opacity-100">
-          <button
+          <AddButtonWishlist
             type="button"
             title="Add to wishlist"
-            aria-label={`Add ${product.title} to wishlist`}
+            ariaLabel={`Add ${product.title} to wishlist`}
+            itemId={product._id}
+            initialInWishlist={inWishlist}
             className={`${actionClass} hover:text-red-500 [&:hover>svg]:fill-current`}
-          >
-            <Heart className="size-4" />
-          </button>
+          />
           <CompareButton
             item={toCompareItem(product)}
             className={`${actionClass} hover:text-primary-600`}

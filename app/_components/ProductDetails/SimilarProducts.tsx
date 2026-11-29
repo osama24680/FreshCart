@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { getProductsByCategory } from "@/api/products.service";
+import { getWishlistIds } from "@/api/actions/wishlist.actions";
 import {
   Carousel,
   CarouselContent,
@@ -20,7 +21,10 @@ const arrowClass =
   "static size-10 translate-y-0 border-gray-200 bg-white text-gray-700 shadow-sm transition-all hover:border-primary-600 hover:bg-primary-600 hover:text-white disabled:opacity-40";
 
 const RenderDesign = async ({ productId }: IProps) => {
-  const products = await getProductsByCategory({ productId });
+  const [products, wishlistIds] = await Promise.all([
+    getProductsByCategory({ productId }),
+    getWishlistIds(),
+  ]);
   const similar = products.filter((product) => product._id !== productId);
   if (!similar.length) return null;
 
@@ -53,7 +57,10 @@ const RenderDesign = async ({ productId }: IProps) => {
               className="basis-1/2! sm:basis-1/3! lg:basis-1/4! xl:basis-1/5!"
             >
               <Reveal delay={Math.min(i, 4) * 70} className="h-full">
-                <ProductCard product={product} />
+                <ProductCard
+                  product={product}
+                  inWishlist={wishlistIds.includes(product._id)}
+                />
               </Reveal>
             </CarouselItem>
           ))}

@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { privatePage } from "@/app/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ChevronRight, Heart, ShoppingCart } from "lucide-react";
@@ -10,7 +11,10 @@ import Loading from "../_components/Loading/Loading";
 import NoItems from "../_components/NoItems/NoItems";
 import RemoveFromWishlist from "../_components/Wishlist/RemoveFromWishlist";
 
-export const metadata: Metadata = { title: "My Wishlist | FreshCart" };
+export const metadata: Metadata = {
+  title: "My Wishlist | FreshCart",
+  ...privatePage,
+};
 
 const addToCartClass =
   "group flex h-10 items-center justify-center gap-2 rounded-lg bg-primary-600 px-4 text-sm font-medium text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary-700 hover:shadow-lg hover:shadow-primary-600/30 disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-gray-300 disabled:shadow-none";
