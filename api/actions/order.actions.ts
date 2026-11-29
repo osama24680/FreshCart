@@ -1,6 +1,41 @@
 "use server";
 import { baseURL } from "../constants";
-import { getApiToken } from "@/app/_components/utilities";
+import { getApiToken, getUserId } from "@/app/_components/utilities";
+
+// One order as the API sends it (only the fields we show)
+export interface IOrder {
+  _id: string;
+  id: number; // short readable number, e.g. #11640
+  createdAt: string;
+  totalOrderPrice: number;
+  shippingPrice: number;
+  paymentMethodType: "cash" | "card";
+  isPaid: boolean;
+  isDelivered: boolean;
+  shippingAddress?: { details?: string; phone?: string; city?: string };
+  cartItems: {
+    _id: string;
+    count: number;
+    price: number;
+    product: { _id: string; title: string; imageCover: string };
+  }[];
+}
+
+// The signed-in user's orders, newest first ([] if none or signed out)
+export async function getUserOrders(): Promise<IOrder[]> {
+  const userId = await getUserId();
+  if (!userId) return [];
+  try {
+    const response = await fetch(`${baseURL}/api/v1/orders/user/${userId}`);
+    if (!response.ok) return [];
+    const orders: IOrder[] = await response.json();
+    return orders.toSorted(
+      (a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt),
+    );
+  } catch {
+    return [];
+  }
+}
 
 export interface IShippingAddress {
   city: string;

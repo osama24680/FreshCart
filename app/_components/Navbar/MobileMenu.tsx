@@ -1,17 +1,51 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Form from "next/form";
-import { Headset, Heart, Menu, Search, ShoppingCart, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { signOut, useSession } from "next-auth/react";
+import toast from "react-hot-toast";
+import {
+  Headset,
+  Heart,
+  LogOut,
+  Menu,
+  Package,
+  Search,
+  ShoppingCart,
+  X,
+} from "lucide-react";
 import { navLinks } from "./navLinks";
 
 const linkClass =
   "flex items-center gap-3 rounded-xl px-4 py-3 font-medium text-gray-700 transition-colors hover:bg-primary-50 hover:text-primary-600";
 
-const MobileMenu = () => {
+interface IMobileMenuProps {
+  // Already rendered on the server by the Navbar (the red / green numbers)
+  wishlistBadge?: ReactNode;
+  cartBadge?: ReactNode;
+  ordersBadge?: ReactNode;
+}
+
+const MobileMenu = ({
+  wishlistBadge,
+  cartBadge,
+  ordersBadge,
+}: IMobileMenuProps) => {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const router = useRouter();
+  const { data: session, status } = useSession();
+  const name = session?.user.name ?? "Account";
+
+  async function handleSignOut() {
+    close();
+    await signOut({ redirect: false });
+    toast.success("Signed out. See you soon 👋", { id: "auth" });
+    router.replace("/");
+    router.refresh();
+  }
 
   // Lock page scroll and close on Escape while the drawer is open
   useEffect(() => {
@@ -114,37 +148,77 @@ const MobileMenu = () => {
 
           <div className="space-y-1 p-4">
             <Link href="/wishlist" onClick={close} className={linkClass}>
-              <span className="flex size-9 items-center justify-center rounded-full bg-red-50">
+              <span className="relative flex size-9 items-center justify-center rounded-full bg-red-50">
                 <Heart className="size-4 text-red-500" />
+                {wishlistBadge}
               </span>
               Wishlist
             </Link>
             <Link href="/cart" onClick={close} className={linkClass}>
-              <span className="flex size-9 items-center justify-center rounded-full bg-primary-50">
+              <span className="relative flex size-9 items-center justify-center rounded-full bg-primary-50">
                 <ShoppingCart className="size-4 text-primary-600" />
+                {cartBadge}
               </span>
               Cart
+            </Link>
+            <Link href="/allorders" onClick={close} className={linkClass}>
+              <span className="relative flex size-9 items-center justify-center rounded-full bg-blue-50">
+                <Package className="size-4 text-blue-600" />
+                {ordersBadge}
+              </span>
+              My Orders
             </Link>
           </div>
 
           <div className="mx-4 border-t border-gray-100" />
 
-          <div className="grid grid-cols-2 gap-3 p-4 pt-6">
-            <Link
-              href="/login"
-              onClick={close}
-              className="flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-4 py-3 font-semibold text-white transition-colors hover:bg-primary-700"
-            >
-              Sign In
-            </Link>
-            <Link
-              href="/signup"
-              onClick={close}
-              className="flex items-center justify-center gap-2 rounded-xl border-2 border-primary-600 px-4 py-3 font-semibold text-primary-600 transition-colors hover:bg-primary-50"
-            >
-              Sign Up
-            </Link>
-          </div>
+          {/* Same three states as NavUser: loading, signed out, signed in */}
+          {status === "loading" ? (
+            <div className="p-4 pt-6" aria-hidden="true">
+              <span className="block h-16 animate-pulse rounded-xl bg-gray-100" />
+            </div>
+          ) : session ? (
+            <div className="p-4 pt-6">
+              <div className="flex items-center gap-3 rounded-xl bg-primary-50 p-3">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-600 text-lg font-bold text-white uppercase">
+                  {name[0]}
+                </span>
+                <span className="min-w-0">
+                  <span className="block truncate font-semibold text-gray-800">
+                    {name}
+                  </span>
+                  <span className="block truncate text-xs text-gray-500">
+                    {session.user.email}
+                  </span>
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-red-100 px-4 py-3 font-semibold text-red-600 transition-colors hover:border-red-200 hover:bg-red-50"
+              >
+                <LogOut className="size-4" />
+                Sign Out
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-3 p-4 pt-6">
+              <Link
+                href="/login"
+                onClick={close}
+                className="flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-4 py-3 font-semibold text-white transition-colors hover:bg-primary-700"
+              >
+                Sign In
+              </Link>
+              <Link
+                href="/signup"
+                onClick={close}
+                className="flex items-center justify-center gap-2 rounded-xl border-2 border-primary-600 px-4 py-3 font-semibold text-primary-600 transition-colors hover:bg-primary-50"
+              >
+                Sign Up
+              </Link>
+            </div>
+          )}
 
           <Link
             href="/contact"

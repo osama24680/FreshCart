@@ -1,7 +1,13 @@
 import { getToken } from "next-auth/jwt";
 import { NextRequest, NextResponse } from "next/server";
 
-const protectedRoutes = ["/wishlist", "/categories", "/cart", "/checkout"];
+const protectedRoutes = [
+  "/wishlist",
+  "/categories",
+  "/cart",
+  "/checkout",
+  "/allorders",
+];
 const authRoutes = ["/login", "/signup"];
 
 export async function proxy(request: NextRequest) {
@@ -33,6 +39,7 @@ export const config = {
     "/categories/:path*",
     "/cart/:path*",
     "/checkout/:path*",
+    "/allorders/:path*",
     "/login",
     "/signup",
   ],

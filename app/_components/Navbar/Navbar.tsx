@@ -1,6 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Headset, Heart, ShoppingCart } from "lucide-react";
+import {
+  ChevronDown,
+  Headset,
+  Heart,
+  Package,
+  ShoppingCart,
+} from "lucide-react";
 import CategoryMenu from "./CategoryMenu";
 import MobileMenu from "./MobileMenu";
 import { navLinks } from "./navLinks";
@@ -8,6 +14,7 @@ import NavUser from "./NavUser";
 import SearchBar from "./SearchBar";
 import WishlistCount from "./WishlistCount";
 import CartCount from "./CartCount";
+import OrdersCount from "./OrdersCount";
 import { Suspense } from "react";
 
 const Navbar = () => {
@@ -105,11 +112,40 @@ const Navbar = () => {
                 <CartCount />
               </Suspense>
             </Link>
+            <Link
+              href="/allorders"
+              title="My Orders"
+              aria-label="My Orders"
+              className="group relative rounded-full p-2.5 transition-colors hover:bg-gray-100"
+            >
+              <Package className="size-5 text-gray-500 transition-all group-hover:-translate-y-0.5 group-hover:text-blue-600" />
+              <Suspense fallback={null}>
+                <OrdersCount />
+              </Suspense>
+            </Link>
 
             {/* Client component: rendered here, not called like a function */}
             <NavUser />
 
-            <MobileMenu />
+            {/* MobileMenu is a client component, so it can't call these server
+                components itself: the Navbar renders them and passes them in */}
+            <MobileMenu
+              wishlistBadge={
+                <Suspense fallback={null}>
+                  <WishlistCount />
+                </Suspense>
+              }
+              cartBadge={
+                <Suspense fallback={null}>
+                  <CartCount />
+                </Suspense>
+              }
+              ordersBadge={
+                <Suspense fallback={null}>
+                  <OrdersCount />
+                </Suspense>
+              }
+            />
           </div>
         </div>
       </div>
