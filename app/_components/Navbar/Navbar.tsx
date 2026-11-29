@@ -7,6 +7,7 @@ import { navLinks } from "./navLinks";
 import NavUser from "./NavUser";
 import SearchBar from "./SearchBar";
 import WishlistCount from "./WishlistCount";
+import CartCount from "./CartCount";
 import { Suspense } from "react";
 
 const Navbar = () => {
@@ -100,6 +101,9 @@ const Navbar = () => {
               className="group relative rounded-full p-2.5 transition-colors hover:bg-gray-100"
             >
               <ShoppingCart className="size-5 text-gray-500 transition-all group-hover:-rotate-12 group-hover:text-primary-600" />
+              <Suspense fallback={null}>
+                <CartCount />
+              </Suspense>
             </Link>
 
             {/* Client component: rendered here, not called like a function */}

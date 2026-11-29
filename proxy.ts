@@ -1,7 +1,7 @@
 import { getToken } from "next-auth/jwt";
 import { NextRequest, NextResponse } from "next/server";
 
-const protectedRoutes = ["/wishlist", "/categories"];
+const protectedRoutes = ["/wishlist", "/categories", "/cart", "/checkout"];
 const authRoutes = ["/login", "/signup"];
 
 export async function proxy(request: NextRequest) {
@@ -28,5 +28,12 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/wishlist/:path*", "/categories/:path*", "/login", "/signup"],
+  matcher: [
+    "/wishlist/:path*",
+    "/categories/:path*",
+    "/cart/:path*",
+    "/checkout/:path*",
+    "/login",
+    "/signup",
+  ],
 };

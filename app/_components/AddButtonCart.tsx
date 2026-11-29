@@ -1,5 +1,9 @@
 "use client";
-import { addProductToCart, updateCartItemQuantity } from "@/api/actions/cart.actions";
+import {
+  addProductToCart,
+  updateCartItemQuantity,
+} from "@/api/actions/cart.actions";
+import { useRouter } from "next/navigation";
 import { ReactNode } from "react";
 import toast from "react-hot-toast";
 
@@ -23,19 +27,23 @@ export function AddButton({
   children,
   disabled,
 }: IProductProps) {
+  const router = useRouter();
+
   async function handleCart() {
     const toastId = toast.loading("Adding to cart...");
     if (quantity) {
       const result = await updateCartItemQuantity(quantity, productId);
       if (result.ok) {
         toast.success(`${quantity} items added to cart 🛒`, { id: toastId });
+        router.refresh(); // update the Navbar cart count
       } else {
-        toast.error(result.message ?? "Could not add to cart");
+        toast.error(result.message ?? "Could not add to cart", { id: toastId });
       }
     } else {
       const result = await addProductToCart(productId);
       if (result.ok) {
         toast.success("Added to cart 🛒", { id: toastId });
+        router.refresh(); // update the Navbar cart count
       } else {
         toast.error(result.message ?? "Could not add to cart", { id: toastId });
       }
