@@ -1,4 +1,5 @@
 "use client";
+import { navigateWithToast } from "@/app/_components/AppToaster/flashToast";
 import { useForm, Controller } from "react-hook-form";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,7 +16,6 @@ import { RegisterSchemaType } from "@/types";
 import { registerValidationSchema } from "./registerValidation.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { getPasswordStrength } from "./passwordStrength";
-import { useRouter } from "next/navigation";
 import { FacebookLogo, GoogleLogo } from "../AuthLogos";
 import { signIn } from "next-auth/react";
 import toast from "react-hot-toast";
@@ -45,7 +45,6 @@ const inputClass = `${controlHeight} border-gray-300 bg-white px-3 text-sm place
 const socialClass = `${controlHeight} flex flex-1 items-center justify-center gap-2 rounded-lg border border-gray-300 text-sm font-medium text-gray-800 lg:[@media(min-height:850px)]:text-base transition-all hover:-translate-y-0.5 hover:bg-gray-50 hover:shadow-sm`;
 
 const SignupPage = () => {
-  const router = useRouter();
   const form = useForm<RegisterSchemaType>({
     defaultValues: {
       name: "",
@@ -62,7 +61,7 @@ const SignupPage = () => {
   async function mySubmit(data: RegisterSchemaType) {
     try {
       // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      const { acceptTerms, ...body } = data; 
+      const { acceptTerms, ...body } = data;
       const response = await signIn("register", {
         ...body,
         redirect: false,
@@ -77,9 +76,10 @@ const SignupPage = () => {
         return;
       }
 
-      toast.success("Account created! Welcome to FreshCart 🎉", { id: "auth" });
-      router.replace("/");
-      router.refresh();
+      // Full page load: the layout (Navbar counts) must redraw for the new user
+      navigateWithToast("/", {
+        message: "Account created! Welcome to FreshCart 🎉",
+      });
     } catch {
       toast.error("Something went wrong. Please try again.", { id: "auth" });
     }

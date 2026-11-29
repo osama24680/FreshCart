@@ -7,6 +7,7 @@ const protectedRoutes = [
   "/cart",
   "/checkout",
   "/allorders",
+  "/profile",
 ];
 const authRoutes = ["/login", "/signup"];
 
@@ -40,6 +41,7 @@ export const config = {
     "/cart/:path*",
     "/checkout/:path*",
     "/allorders/:path*",
+    "/profile/:path*",
     "/login",
     "/signup",
   ],

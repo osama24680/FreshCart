@@ -83,10 +83,16 @@ export const authOptions: NextAuthOptions = {
   ],
   callbacks: {
     jwt(params) {
-      const { token, user } = params;
+      const { token, user, trigger, session } = params;
       if (user) {
         token.apiToken = user.token;
         token.id = user.id;
+      }
+      // useSession().update({ name, email }) from the account page:
+      // keep the cookie in step so the Navbar shows the new name
+      if (trigger === "update" && session) {
+        if (session.name) token.name = session.name;
+        if (session.email) token.email = session.email;
       }
       return token;
     },

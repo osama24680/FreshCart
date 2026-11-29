@@ -1,11 +1,10 @@
 "use client";
+import { navigateWithToast } from "@/app/_components/AppToaster/flashToast";
 import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Form from "next/form";
-import { useRouter } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
-import toast from "react-hot-toast";
 import {
   Headset,
   Heart,
@@ -13,6 +12,7 @@ import {
   Menu,
   Package,
   Search,
+  Settings,
   ShoppingCart,
   X,
 } from "lucide-react";
@@ -35,16 +35,14 @@ const MobileMenu = ({
 }: IMobileMenuProps) => {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
-  const router = useRouter();
   const { data: session, status } = useSession();
   const name = session?.user.name ?? "Account";
 
   async function handleSignOut() {
     close();
     await signOut({ redirect: false });
-    toast.success("Signed out. See you soon 👋", { id: "auth" });
-    router.replace("/");
-    router.refresh();
+    // Full page load: the layout (Navbar counts) must redraw for the new user
+    navigateWithToast("/", { message: "Signed out. See you soon 👋" });
   }
 
   // Lock page scroll and close on Escape while the drawer is open
@@ -179,11 +177,16 @@ const MobileMenu = ({
             </div>
           ) : session ? (
             <div className="p-4 pt-6">
-              <div className="flex items-center gap-3 rounded-xl bg-primary-50 p-3">
+              {/* The user card opens My Account */}
+              <Link
+                href="/profile"
+                onClick={close}
+                className="group flex items-center gap-3 rounded-xl bg-primary-50 p-3 transition-colors hover:bg-primary-100"
+              >
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-600 text-lg font-bold text-white uppercase">
                   {name[0]}
                 </span>
-                <span className="min-w-0">
+                <span className="min-w-0 flex-1">
                   <span className="block truncate font-semibold text-gray-800">
                     {name}
                   </span>
@@ -191,7 +194,11 @@ const MobileMenu = ({
                     {session.user.email}
                   </span>
                 </span>
-              </div>
+                <span className="flex items-center gap-1 text-xs font-medium text-primary-700">
+                  <Settings className="size-4 transition-transform duration-300 group-hover:rotate-90" />
+                  Account
+                </span>
+              </Link>
               <button
                 type="button"
                 onClick={handleSignOut}

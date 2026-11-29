@@ -1,12 +1,10 @@
 "use client";
+import { navigateWithToast } from "@/app/_components/AppToaster/flashToast";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
-import { ChevronDown, LogOut, User } from "lucide-react";
-import toast from "react-hot-toast";
+import { ChevronDown, LogOut, Settings, User } from "lucide-react";
 
 const NavUser = () => {
-  const router = useRouter();
   const { data: session, status } = useSession();
 
   if (status === "loading") {
@@ -35,9 +33,8 @@ const NavUser = () => {
 
   async function handleSignOut() {
     await signOut({ redirect: false });
-    toast.success("Signed out. See you soon 👋", { id: "auth" });
-    router.replace("/");
-    router.refresh();
+    // Full page load: the layout (Navbar counts) must redraw for the new user
+    navigateWithToast("/", { message: "Signed out. See you soon 👋" });
   }
 
   return (
@@ -62,6 +59,13 @@ const NavUser = () => {
               {session.user.email}
             </p>
           </div>
+          <Link
+            href="/profile"
+            className="group/item mt-1 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-700 transition-colors hover:bg-primary-50 hover:text-primary-700"
+          >
+            <Settings className="size-4 transition-transform duration-300 group-hover/item:rotate-90" />
+            My Account
+          </Link>
           <button
             type="button"
             onClick={handleSignOut}

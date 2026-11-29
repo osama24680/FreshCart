@@ -1,10 +1,10 @@
 "use client";
+import { navigateWithToast } from "@/app/_components/AppToaster/flashToast";
 import { useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   Clock,
   Eye,
@@ -48,7 +48,6 @@ const socialClass =
   "flex h-12 w-full items-center justify-center gap-3 rounded-xl border-2 border-gray-200 font-medium text-gray-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-300 hover:bg-primary-50";
 
 const LoginPage = () => {
-  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
 
   const form = useForm<LoginSchemaType>({
@@ -75,9 +74,8 @@ const LoginPage = () => {
         return;
       }
 
-      toast.success("Welcome back! Happy shopping 🛒", { id: "auth" });
-      router.replace("/");
-      router.refresh();
+      // Full page load: the layout (Navbar counts) must redraw for the new user
+      navigateWithToast("/", { message: "Welcome back! Happy shopping 🛒" });
     } catch {
       toast.error("Something went wrong. Please try again.", { id: "auth" });
     }
