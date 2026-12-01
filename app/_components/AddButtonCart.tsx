@@ -37,6 +37,10 @@ export function AddButton({
       ? await updateCartItemQuantity(quantity, productId)
       : await addProductToCart(productId);
 
+    if ("alreadyInCart" in result && result.alreadyInCart) {
+      toast(result.message, { id: toastId, icon: "🛒" });
+      return;
+    }
     if (!result.ok) {
       toast.error(result.message ?? "Could not add to cart", { id: toastId });
       return;

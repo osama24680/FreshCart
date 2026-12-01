@@ -2,8 +2,35 @@
 import { baseURL } from "../constants";
 import { getApiToken } from "@/app/_components/utilities";
 
+// The Route API's POST /cart adds 1 more of a product that is already in the
+// cart, so we check the cart first and let the UI say "already in your cart".
+async function isInCart(token: string, productId: string) {
+  const response = await fetch(`${baseURL}/api/v1/cart`, {
+    headers: { token },
+    cache: "no-store",
+  });
+  if (!response.ok) return false; // no cart yet
+  const data = await response.json();
+  const items: { product: string | { _id?: string; id?: string } }[] =
+    data?.data?.products ?? [];
+  return items.some((item) => {
+    const id =
+      typeof item.product === "string"
+        ? item.product
+        : (item.product?._id ?? item.product?.id);
+    return id === productId;
+  });
+}
+
 export async function addProductToCart(productId: string) {
   const token = await getApiToken();
+  if (token && (await isInCart(token, productId))) {
+    return {
+      ok: false,
+      alreadyInCart: true,
+      message: "This product is already in your cart",
+    };
+  }
   const response = await fetch(`${baseURL}/api/v1/cart`, {
     method: "POST",
     headers: {
