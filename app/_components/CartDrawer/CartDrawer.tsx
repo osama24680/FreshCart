@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { cn } from "@/lib/utils";
-import { deleteCartItem } from "@/api/actions/cart.actions";
+import { deleteCartItem } from "@/services/actions/cart.actions";
 import { useCartDrawer } from "./CartDrawerContext";
 
 const FREE_SHIPPING_FROM = 500; // same as the cart page

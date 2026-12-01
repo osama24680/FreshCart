@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, Sparkles, Star, Tags } from "lucide-react";
-import getBrands from "@/api/brands.service";
-import { getCatalog } from "@/api/products.service";
+import getBrands from "@/services/brands.service";
+import { getCatalog } from "@/services/products.service";
 import Loading from "../_components/Loading/Loading";
 import Reveal from "../_components/Reveal/Reveal";
 

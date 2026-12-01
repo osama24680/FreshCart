@@ -1,4 +1,4 @@
-import { getUserOrders } from "@/api/actions/order.actions";
+import { getUserOrders } from "@/services/actions/order.actions";
 
 // The small blue number on the My Orders icon: how many orders the user has.
 // Rendered inside <Suspense> like WishlistCount and CartCount.

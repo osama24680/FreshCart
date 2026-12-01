@@ -15,7 +15,7 @@ import {
   Receipt,
   Truck,
 } from "lucide-react";
-import type { IOrder } from "@/api/actions/order.actions";
+import type { IOrder } from "@/services/actions/order.actions";
 import { cn } from "@/lib/utils";
 
 // Delivered → green, paid online (on its way) → blue, cash not delivered → amber

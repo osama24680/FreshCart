@@ -8,7 +8,7 @@ import { LoaderCircle, Mail, Phone, Save, UserRound } from "lucide-react";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { ProfileSchemaType } from "@/types";
-import { updateLoggedUserData } from "@/api/actions/user.actions";
+import { updateLoggedUserData } from "@/services/actions/user.actions";
 import { profileValidationSchema } from "./profileValidation.schema";
 import {
   cardClass,

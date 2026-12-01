@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Clock, Headphones, Layers, Shirt, Watch } from "lucide-react";
-import getCategories from "@/api/categories.service";
-import getProductCountsByCategory from "@/api/getProductCounts.service";
+import getCategories from "@/services/categories.service";
+import getProductCountsByCategory from "@/services/getProductCounts.service";
 import Loading from "../_components/Loading/Loading";
 import Reveal from "../_components/Reveal/Reveal";
 

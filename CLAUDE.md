@@ -31,9 +31,9 @@ Vendora: a multi-category e-commerce store (started as a clone of the FreshCart 
 
 ## Data layer
 
-- API base URL: `baseURL` in `api/constants.ts` (`https://ecommerce.routemisr.com`).
-- `api/*.service.ts`: reads. Naming: `fetchX` = internal, `"use cache"` + `cacheLife`, throws on failure; `getX` = exported, wraps `fetchX` in try/catch with a safe fallback (so failures aren't cached).
-- `api/actions/*.actions.ts`: `"use server"` actions (cart, wishlist, order, address, user, auth). They return `{ ok, message }`.
+- API base URL: `baseURL` in `services/constants.ts` (`https://ecommerce.routemisr.com`).
+- `services/*.service.ts`: reads. Naming: `fetchX` = internal, `"use cache"` + `cacheLife`, throws on failure; `getX` = exported, wraps `fetchX` in try/catch with a safe fallback (so failures aren't cached).
+- `services/actions/*.actions.ts`: `"use server"` actions (cart, wishlist, order, address, user, auth). They return `{ ok, message }`.
 - Token: `getApiToken()` / `getUserId()` in `app/_components/utilities.ts` (they call `await connection()` first).
 - After a mutation: `router.refresh()`. After login/signup/logout/password change: full reload with `navigateWithToast()` (`app/_components/AppToaster/flashToast.ts`), because the Navbar (in the layout) must redraw.
 - Navbar counts (`WishlistCount`, `CartCount`, `OrdersCount`) are server components in `<Suspense>`; `MobileMenu` (client) receives them as props.
@@ -44,7 +44,7 @@ Vendora: a multi-category e-commerce store (started as a clone of the FreshCart 
 
 - `keyword` search does not work (always 0 results). Filters that work: `category[in]`, `brand[in]`, `price[gte]`/`price[lte]`, `sort`, `page`, `limit` (max 50 per page).
 - Price filter and sort use the **original** `price`, not `priceAfterDiscount`.
-- Some products have `priceAfterDiscount: 0` (= no discount). Every product fetch passes through `cleanPrice()` (`api/cleanPrice.ts`), which drops a sale price that isn't above 0 and below `price`.
+- Some products have `priceAfterDiscount: 0` (= no discount). Every product fetch passes through `cleanPrice()` (`services/cleanPrice.ts`), which drops a sale price that isn't above 0 and below `price`.
 - Cart: `PUT /cart/:id` with body `{ count }` only works for a product already in the cart.
 - Addresses have no edit endpoint (delete + add).
 - Stripe checkout returns the user to `NEXTAUTH_URL` + `/allorders`.

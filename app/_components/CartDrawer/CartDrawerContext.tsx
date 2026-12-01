@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useState } from "react";
-import { getCartItems } from "@/api/actions/cart.actions";
+import { getCartItems } from "@/services/actions/cart.actions";
 
 // Only what the drawer shows from GET /cart
 export interface IDrawerCartItem {

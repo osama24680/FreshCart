@@ -1,4 +1,4 @@
-import { getCartItems } from "@/api/actions/cart.actions";
+import { getCartItems } from "@/services/actions/cart.actions";
 import { getApiToken } from "../utilities";
 
 // The small green number on the Navbar cart (same idea as WishlistCount).

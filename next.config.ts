@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { baseURL } from "./api/constants";
+import { baseURL } from "./services/constants";
 
 const nextConfig: NextConfig = {
   /* config options here */

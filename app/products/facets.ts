@@ -1,4 +1,4 @@
-import type { ICatalogItem } from "@/api/products.service";
+import type { ICatalogItem } from "@/services/products.service";
 import { matchesSearch, type IProductFilters } from "./filters";
 
 // "Facets" = the filter options that actually lead somewhere.

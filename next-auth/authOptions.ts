@@ -1,4 +1,4 @@
-import { baseURL } from "@/api/constants";
+import { baseURL } from "@/services/constants";
 import { NextAuthOptions } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { jwtDecode } from "jwt-decode";

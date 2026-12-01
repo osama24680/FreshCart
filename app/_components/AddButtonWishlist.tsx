@@ -1,5 +1,5 @@
 "use client";
-import { addDeleteWishlist } from "@/api/actions/wishlist.actions";
+import { addDeleteWishlist } from "@/services/actions/wishlist.actions";
 import { Heart } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { ReactNode, useState } from "react";

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, LoaderCircle, Trash2, X } from "lucide-react";
 import toast from "react-hot-toast";
-import { deleteAddress } from "@/api/actions/address.actions";
+import { deleteAddress } from "@/services/actions/address.actions";
 
 interface IProps {
   addressId: string;

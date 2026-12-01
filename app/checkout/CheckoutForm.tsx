@@ -30,7 +30,7 @@ import {
   createCashOrder,
   createCheckoutSession,
   type ISavedAddress,
-} from "@/api/actions/order.actions";
+} from "@/services/actions/order.actions";
 import { checkoutValidationSchema } from "./checkoutValidation.schema";
 
 export interface ISummaryItem {

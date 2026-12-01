@@ -16,7 +16,7 @@ import {
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { AddressSchemaType } from "@/types";
-import { addAddress } from "@/api/actions/address.actions";
+import { addAddress } from "@/services/actions/address.actions";
 import { addressValidationSchema } from "./addressValidation.schema";
 import { inputClass, inputIconClass, labelClass } from "../formStyles";
 

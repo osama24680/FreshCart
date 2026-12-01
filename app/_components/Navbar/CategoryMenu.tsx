@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import getProductCountsByCategory from "@/api/getProductCounts.service";
+import getProductCountsByCategory from "@/services/getProductCounts.service";
 import { productCounts } from "@/types";
 import { navCategories } from "./navLinks";
 

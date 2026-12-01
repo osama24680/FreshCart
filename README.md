@@ -135,7 +135,7 @@ Then open [http://localhost:3000](http://localhost:3000).
 ## Project structure
 
 ```text
-api/            Read services (*.service.ts) and server actions (api/actions)
+services/       Read services (*.service.ts) and server actions (services/actions)
 app/            Routes, layouts and pages
 app/_components Shared UI: Logo, Navbar, Hero, ProductCard, Footer...
 components/ui   shadcn/ui components

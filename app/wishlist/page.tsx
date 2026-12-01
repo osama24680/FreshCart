@@ -4,7 +4,7 @@ import { privatePage } from "@/app/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ChevronRight, Heart, ShoppingCart } from "lucide-react";
-import { getWishlistItems } from "@/api/actions/wishlist.actions";
+import { getWishlistItems } from "@/services/actions/wishlist.actions";
 import { IProduct } from "@/interfaces";
 import { AddButton } from "../_components/AddButtonCart";
 import Loading from "../_components/Loading/Loading";

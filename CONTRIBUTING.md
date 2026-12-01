@@ -29,8 +29,8 @@ Start every change on its own branch from `main`:
 - **TypeScript everywhere.** Shared types go in `types/index.ts` and interfaces go in `interfaces/`.
 - **Server components by default.** Add `"use client"` only for small interactive pieces (buttons, forms, menus).
 - Anything that reads `params`, `searchParams`, `cookies()` or the session must sit inside `<Suspense>`.
-- **Reads** go in `api/*.service.ts`. An internal `fetchX` uses `"use cache"` and throws on errors. An exported `getX` wraps it and returns a safe fallback.
-- **Writes** go in `api/actions/*.actions.ts` as server actions that return `{ ok, message }`.
+- **Reads** go in `services/*.service.ts`. An internal `fetchX` uses `"use cache"` and throws on errors. An exported `getX` wraps it and returns a safe fallback.
+- **Writes** go in `services/actions/*.actions.ts` as server actions that return `{ ok, message }`.
 - Forms use react-hook-form + zod + the shadcn `Field` components. Put the schema next to the page.
 
 ### Design system (please keep the identity consistent)

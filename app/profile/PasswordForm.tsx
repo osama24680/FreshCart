@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { PasswordSchemaType } from "@/types";
-import { updateLoggedUserPassword } from "@/api/actions/user.actions";
+import { updateLoggedUserPassword } from "@/services/actions/user.actions";
 import { passwordValidationSchema } from "./profileValidation.schema";
 import {
   cardClass,

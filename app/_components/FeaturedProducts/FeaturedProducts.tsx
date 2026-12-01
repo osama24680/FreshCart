@@ -5,9 +5,9 @@ import ProductCard from "../ProductCard/ProductCard";
 import getFeaturedProducts, {
   getCatalog,
   getProductsPage,
-} from "@/api/products.service";
-import getCategories from "@/api/categories.service";
-import getBrands from "@/api/brands.service";
+} from "@/services/products.service";
+import getCategories from "@/services/categories.service";
+import getBrands from "@/services/brands.service";
 import ProductFilters from "@/app/products/ProductFilters";
 import { getFacets } from "@/app/products/facets";
 import SortSelect from "@/app/products/SortSelect";
@@ -21,7 +21,7 @@ import NoItems from "../NoItems/NoItems";
 import Loading from "../Loading/Loading";
 import Reveal from "../Reveal/Reveal";
 import SectionHeading from "../SectionHeading/SectionHeading";
-import { getWishlistIds } from "@/api/actions/wishlist.actions";
+import { getWishlistIds } from "@/services/actions/wishlist.actions";
 
 interface IProps {
   searchParams: Promise<RawSearchParams>;

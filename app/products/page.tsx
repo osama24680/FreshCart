@@ -4,14 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, PackageOpen, Search, SearchX, X } from "lucide-react";
-import getCategories from "@/api/categories.service";
-import getBrands from "@/api/brands.service";
-import { getWishlistIds } from "@/api/actions/wishlist.actions";
+import getCategories from "@/services/categories.service";
+import getBrands from "@/services/brands.service";
+import { getWishlistIds } from "@/services/actions/wishlist.actions";
 import {
   getCatalog,
   getProductsPage,
   PRODUCTS_PER_PAGE,
-} from "@/api/products.service";
+} from "@/services/products.service";
 import Loading from "../_components/Loading/Loading";
 import Pagination from "../_components/Pagination/Pagination";
 import ProductCard from "../_components/ProductCard/ProductCard";

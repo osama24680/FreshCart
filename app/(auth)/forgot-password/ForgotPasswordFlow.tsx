@@ -29,7 +29,7 @@ import {
   forgetPassword,
   resetPassword,
   verifyResetCode,
-} from "@/api/actions/auth.actions";
+} from "@/services/actions/auth.actions";
 import {
   forgotEmailValidationSchema,
   newPasswordValidationSchema,

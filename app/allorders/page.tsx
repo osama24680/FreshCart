@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { privatePage } from "@/app/seo";
 import Link from "next/link";
 import { ChevronRight, Package, ShoppingBag } from "lucide-react";
-import { getUserOrders } from "@/api/actions/order.actions";
+import { getUserOrders } from "@/services/actions/order.actions";
 import Loading from "../_components/Loading/Loading";
 import NoItems from "../_components/NoItems/NoItems";
 import OrderCard from "./OrderCard";

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { LoaderCircle, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
-import { removeFromWishlist } from "@/api/actions/wishlist.actions";
+import { removeFromWishlist } from "@/services/actions/wishlist.actions";
 
 interface IProps {
   itemId: string;

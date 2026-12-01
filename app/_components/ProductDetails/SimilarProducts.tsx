@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import { getProductsByCategory } from "@/api/products.service";
-import { getWishlistIds } from "@/api/actions/wishlist.actions";
+import { getProductsByCategory } from "@/services/products.service";
+import { getWishlistIds } from "@/services/actions/wishlist.actions";
 import {
   Carousel,
   CarouselContent,

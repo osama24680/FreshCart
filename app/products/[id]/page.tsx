@@ -9,11 +9,11 @@ import {
   ShieldCheck,
   Truck,
 } from "lucide-react";
-import getProductDetails from "@/api/productDetails.service";
+import getProductDetails from "@/services/productDetails.service";
 import Loading from "@/app/_components/Loading/Loading";
 import ProductGallery from "@/app/_components/ProductDetails/ProductGallery";
 import ProductPurchase from "@/app/_components/ProductDetails/ProductPurchase";
-import { getWishlistIds } from "@/api/actions/wishlist.actions";
+import { getWishlistIds } from "@/services/actions/wishlist.actions";
 import ProductTabs from "@/app/_components/ProductDetails/ProductTabs";
 import Rating from "@/app/_components/Rating/Rating";
 import SimilarProducts from "@/app/_components/ProductDetails/SimilarProducts";

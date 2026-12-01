@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
-import { clearCart } from "@/api/actions/cart.actions";
+import { clearCart } from "@/services/actions/cart.actions";
 
 const ClearCart = () => {
   const router = useRouter();

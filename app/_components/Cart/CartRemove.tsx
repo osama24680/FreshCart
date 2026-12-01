@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { LoaderCircle, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
-import { deleteCartItem } from "@/api/actions/cart.actions";
+import { deleteCartItem } from "@/services/actions/cart.actions";
 
 interface IProps {
   productId: string;

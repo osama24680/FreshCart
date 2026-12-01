@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { LoaderCircle, Minus, Plus } from "lucide-react";
 import toast from "react-hot-toast";
-import { updateCartItemQuantity } from "@/api/actions/cart.actions";
+import { updateCartItemQuantity } from "@/services/actions/cart.actions";
 import { cn } from "@/lib/utils";
 
 interface IProps {

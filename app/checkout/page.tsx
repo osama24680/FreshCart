@@ -8,8 +8,8 @@ import {
   ClipboardList,
   ShoppingCart,
 } from "lucide-react";
-import { getCartItems } from "@/api/actions/cart.actions";
-import { getSavedAddresses } from "@/api/actions/order.actions";
+import { getCartItems } from "@/services/actions/cart.actions";
+import { getSavedAddresses } from "@/services/actions/order.actions";
 import Loading from "../_components/Loading/Loading";
 import NoItems from "../_components/NoItems/NoItems";
 import CheckoutForm, { type ISummaryItem } from "./CheckoutForm";

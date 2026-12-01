@@ -1,4 +1,4 @@
-import { getWishlistIds } from "@/api/actions/wishlist.actions";
+import { getWishlistIds } from "@/services/actions/wishlist.actions";
 
 // The small red number on the Navbar heart.
 // Server component: it reads the session cookie, so the Navbar renders it

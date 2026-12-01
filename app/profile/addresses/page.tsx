@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { privatePage } from "@/app/seo";
 import { Building2, MapPin, Phone } from "lucide-react";
-import { getSavedAddresses } from "@/api/actions/order.actions";
+import { getSavedAddresses } from "@/services/actions/order.actions";
 import Loading from "../../_components/Loading/Loading";
 import NoItems from "../../_components/NoItems/NoItems";
 import AddAddress from "./AddAddress";

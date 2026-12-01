@@ -2,7 +2,7 @@
 import {
   addProductToCart,
   updateCartItemQuantity,
-} from "@/api/actions/cart.actions";
+} from "@/services/actions/cart.actions";
 import { useRouter } from "next/navigation";
 import { ReactNode } from "react";
 import toast from "react-hot-toast";

@@ -14,7 +14,7 @@ import {
   Tag,
   Truck,
 } from "lucide-react";
-import { getCartItems } from "@/api/actions/cart.actions";
+import { getCartItems } from "@/services/actions/cart.actions";
 import CartQuantity from "../_components/Cart/CartQuantity";
 import CartRemove from "../_components/Cart/CartRemove";
 import ClearCart from "../_components/Cart/ClearCart";

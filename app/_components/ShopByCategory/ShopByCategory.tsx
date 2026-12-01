@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ArrowUpRight, Clock } from "lucide-react";
 import Reveal from "../Reveal/Reveal";
 import SectionHeading from "../SectionHeading/SectionHeading";
-import getCategories from "@/api/categories.service";
-import getProductCountsByCategory from "@/api/getProductCounts.service";
+import getCategories from "@/services/categories.service";
+import getProductCountsByCategory from "@/services/getProductCounts.service";
 import { Suspense } from "react";
 import Loading from "../Loading/Loading";
 
