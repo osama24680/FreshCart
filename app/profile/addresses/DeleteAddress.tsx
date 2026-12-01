@@ -50,7 +50,7 @@ const DeleteAddress = ({ addressId, name }: IProps) => {
         onClick={() => setConfirming(true)}
         title="Delete"
         aria-label={`Delete ${name} address`}
-        className="flex size-9 shrink-0 items-center justify-center rounded-xl text-gray-400 transition-all hover:bg-red-50 hover:text-red-500 motion-safe:hover:rotate-6"
+        className="flex size-9 shrink-0 items-center justify-center rounded-xl text-gray-500 transition-all hover:bg-red-50 hover:text-red-500 motion-safe:hover:rotate-6"
       >
         <Trash2 className="size-4" aria-hidden="true" />
       </button>

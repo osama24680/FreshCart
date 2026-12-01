@@ -205,7 +205,7 @@ const CartDrawer = () => {
                       onClick={() => remove(item.product._id)}
                       disabled={isRemoving}
                       aria-label={`Remove ${item.product.title} from cart`}
-                      className="flex size-8 shrink-0 items-center justify-center self-center rounded-lg text-gray-400 transition-colors hover:bg-red-50 hover:text-red-500"
+                      className="flex size-8 shrink-0 items-center justify-center self-center rounded-lg text-gray-500 transition-colors hover:bg-red-50 hover:text-red-500"
                     >
                       {isRemoving ? (
                         <LoaderCircle className="size-4 animate-spin" />

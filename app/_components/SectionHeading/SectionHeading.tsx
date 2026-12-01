@@ -12,7 +12,7 @@ const SectionHeading = ({ title, highlight, link }: sectionHeadingProps) => {
           Vendora picks
         </span>
         <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">
-          {title} <span className="text-gray-400">{highlight}</span>
+          {title} <span className="text-gray-500">{highlight}</span>
         </h2>
       </div>
 

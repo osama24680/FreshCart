@@ -105,7 +105,7 @@ export default function Error({
         </div>
 
         {digest && (
-          <p className="mt-8 text-xs text-gray-400">
+          <p className="mt-8 text-xs text-gray-500">
             Error code: <code className="font-mono">{digest}</code>
           </p>
         )}

@@ -69,9 +69,9 @@ const BrandsGrid = async () => {
                     Coming Soon
                   </span>
                 </div>
-                <h3 className="text-center text-sm font-semibold text-gray-400">
+                <h2 className="text-center text-sm font-semibold text-gray-500">
                   {brand.name}
-                </h3>
+                </h2>
               </div>
             ) : (
               <Link
@@ -96,11 +96,11 @@ const BrandsGrid = async () => {
                   </span>
                 </div>
 
-                <h3 className="text-center text-sm font-semibold text-gray-800 transition-colors group-hover:text-violet-600">
+                <h2 className="text-center text-sm font-semibold text-gray-800 transition-colors group-hover:text-violet-600">
                   {brand.name}
-                </h3>
+                </h2>
                 {count > 0 && (
-                  <p className="mt-0.5 text-center text-xs text-gray-400">
+                  <p className="mt-0.5 text-center text-xs text-gray-500">
                     {count} {count === 1 ? "Product" : "Products"}
                   </p>
                 )}

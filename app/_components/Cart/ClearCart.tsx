@@ -33,7 +33,7 @@ const ClearCart = () => {
       type="button"
       onClick={handleClear}
       disabled={isClearing}
-      className="group flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-red-500 disabled:cursor-not-allowed disabled:opacity-60"
+      className="group flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-red-500 disabled:cursor-not-allowed disabled:opacity-60"
     >
       <Trash2 className="size-4 transition-transform group-hover:-rotate-12" />
       Clear all items

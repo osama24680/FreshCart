@@ -93,7 +93,7 @@ const ProductListItem = ({ product, inWishlist = false }: IProps) => {
               {(salePrice ?? price).toLocaleString()} EGP
             </span>
             {salePrice && (
-              <span className="text-xs text-gray-400 line-through">
+              <span className="text-xs text-gray-500 line-through">
                 {price.toLocaleString()} EGP
               </span>
             )}

@@ -19,10 +19,10 @@ const Features = () => {
             className="group flex items-center gap-4 bg-white p-6 transition-colors duration-300 hover:bg-gray-50"
           >
             <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gray-900 text-white transition-all duration-300 group-hover:bg-primary-500 motion-safe:group-hover:-rotate-6">
-              <Icon className="size-5" />
+              <Icon className="size-5" aria-hidden="true" />
             </span>
             <div>
-              <h3 className="text-sm font-bold text-gray-900">{title}</h3>
+              <p className="text-sm font-bold text-gray-900">{title}</p>
               <p className="text-sm text-gray-500">{text}</p>
             </div>
           </div>

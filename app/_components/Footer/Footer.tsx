@@ -87,7 +87,7 @@ const Footer = () => {
               className="group rounded-2xl border border-white/10 p-4 transition-colors hover:border-primary-400/50 hover:bg-white/5"
             >
               <Phone className="mb-3 size-4 text-primary-400" />
-              <span className="block text-xs text-gray-500">Call us</span>
+              <span className="block text-xs text-gray-400">Call us</span>
               <span className="text-sm font-semibold">+1 (800) 123-4567</span>
             </a>
             <a
@@ -95,12 +95,12 @@ const Footer = () => {
               className="group rounded-2xl border border-white/10 p-4 transition-colors hover:border-primary-400/50 hover:bg-white/5"
             >
               <Mail className="mb-3 size-4 text-primary-400" />
-              <span className="block text-xs text-gray-500">Email</span>
+              <span className="block text-xs text-gray-400">Email</span>
               <span className="text-sm font-semibold">hello@vendora.shop</span>
             </a>
             <div className="rounded-2xl border border-white/10 p-4">
               <MapPin className="mb-3 size-4 text-primary-400" />
-              <span className="block text-xs text-gray-500">Visit</span>
+              <span className="block text-xs text-gray-400">Visit</span>
               <span className="text-sm font-semibold">Cairo, Egypt</span>
             </div>
           </div>
@@ -109,9 +109,9 @@ const Footer = () => {
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-[repeat(4,1fr)_auto]">
           {columns.map((col) => (
             <div key={col.title}>
-              <h3 className="mb-5 text-xs font-semibold tracking-[0.2em] text-gray-500 uppercase">
+              <h2 className="mb-5 text-xs font-semibold tracking-[0.2em] text-gray-400 uppercase">
                 {col.title}
-              </h3>
+              </h2>
               <ul className="space-y-3">
                 {col.links.map((link) => (
                   <li key={link.href}>
@@ -130,9 +130,9 @@ const Footer = () => {
           ))}
 
           <div className="col-span-2 md:col-span-4 lg:col-span-1">
-            <h3 className="mb-5 text-xs font-semibold tracking-[0.2em] text-gray-500 uppercase">
+            <h2 className="mb-5 text-xs font-semibold tracking-[0.2em] text-gray-400 uppercase">
               Follow
-            </h3>
+            </h2>
             <div className="flex items-center gap-2">
               {socials.map(({ label, href, Icon }) => (
                 <a
@@ -160,7 +160,7 @@ const Footer = () => {
       <div className="relative border-t border-white/10 bg-gray-950">
         <div className="container py-6">
           <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-            <p className="text-center text-sm text-gray-500 md:text-left">
+            <p className="text-center text-sm text-gray-400 md:text-left">
               © <CurrentYear /> Vendora. All rights reserved.
             </p>
             <div className="flex items-center gap-2">

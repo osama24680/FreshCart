@@ -46,9 +46,9 @@ const steps: { key: Step; Icon: typeof Mail }[] = [
 // ===== Shared styles (same family as the login page) =====
 const labelClass = "text-sm font-semibold text-gray-700";
 const inputClass =
-  "h-12 rounded-xl border-2 border-gray-200 bg-white pl-11 text-base placeholder:text-gray-400 focus-visible:border-primary-500 focus-visible:ring-primary-500/20 md:text-base";
+  "h-12 rounded-xl border-2 border-gray-200 bg-white pl-11 text-base placeholder:text-gray-500 focus-visible:border-primary-500 focus-visible:ring-primary-500/20 md:text-base";
 const inputIconClass =
-  "pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-gray-400";
+  "pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-gray-500";
 const submitClass =
   "group flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary-600 text-lg font-semibold text-white shadow-lg shadow-primary-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-700 hover:shadow-xl hover:shadow-primary-600/30 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60";
 const textLinkClass =
@@ -84,7 +84,7 @@ const Stepper = ({ current }: { current: Step }) => {
                 done && "bg-primary-600 text-white",
                 active &&
                   "bg-primary-600 text-white ring-4 ring-primary-100 motion-safe:animate-pop",
-                !done && !active && "bg-gray-100 text-gray-400",
+                !done && !active && "bg-gray-100 text-gray-500",
               )}
             >
               {done ? (
@@ -252,7 +252,7 @@ const CodeStep = ({
       <p className="text-center text-sm text-gray-500">
         Didn&apos;t receive the code?{" "}
         {cooldown > 0 ? (
-          <span className="font-medium text-gray-400">
+          <span className="font-medium text-gray-500">
             Resend in {cooldown}s
           </span>
         ) : (
@@ -370,7 +370,7 @@ const PasswordStep = ({ email }: { email: string }) => {
                     }
                     aria-label={shown ? "Hide password" : "Show password"}
                     aria-pressed={shown}
-                    className="absolute top-1/2 right-3 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+                    className="absolute top-1/2 right-3 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-600"
                   >
                     {shown ? (
                       <EyeOff className="size-4" />

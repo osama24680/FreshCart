@@ -14,7 +14,7 @@ const MenuItems = ({ counts }: { counts: productCounts | null }) => {
         key={cat.href}
         aria-disabled="true"
         title="No products in this category yet"
-        className="flex cursor-not-allowed items-center justify-between gap-3 px-4 py-2.5 whitespace-nowrap text-gray-400"
+        className="flex cursor-not-allowed items-center justify-between gap-3 px-4 py-2.5 whitespace-nowrap text-gray-500"
       >
         {cat.label}
         <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-semibold text-gray-500">

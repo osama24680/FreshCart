@@ -41,7 +41,7 @@ const controlHeight = "h-10 lg:h-[clamp(1.75rem,4.6dvh,3rem)]";
 const fieldClass = "gap-1 lg:[@media(min-height:850px)]:gap-1.5";
 const labelClass =
   "text-sm font-normal text-gray-800 lg:[@media(max-height:720px)]:text-xs lg:[@media(min-height:850px)]:text-base";
-const inputClass = `${controlHeight} border-gray-300 bg-white px-3 text-sm placeholder:text-gray-400 focus-visible:border-primary-500 focus-visible:ring-primary-500/20 md:text-sm lg:[@media(min-height:850px)]:text-base`;
+const inputClass = `${controlHeight} border-gray-300 bg-white px-3 text-sm placeholder:text-gray-500 focus-visible:border-primary-500 focus-visible:ring-primary-500/20 md:text-sm lg:[@media(min-height:850px)]:text-base`;
 const socialClass = `${controlHeight} flex flex-1 items-center justify-center gap-2 rounded-lg border border-gray-300 text-sm font-medium text-gray-800 lg:[@media(min-height:850px)]:text-base transition-all hover:-translate-y-0.5 hover:bg-gray-50 hover:shadow-sm`;
 
 const SignupPage = () => {

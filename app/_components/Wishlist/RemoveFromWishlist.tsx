@@ -36,7 +36,7 @@ const RemoveFromWishlist = ({ itemId, title }: IProps) => {
       disabled={isRemoving}
       title="Remove"
       aria-label={`Remove ${title} from wishlist`}
-      className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-gray-200 text-gray-400 transition-all hover:border-red-200 hover:bg-red-50 hover:text-red-500 disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-gray-200 text-gray-500 transition-all hover:border-red-200 hover:bg-red-50 hover:text-red-500 disabled:cursor-not-allowed disabled:opacity-60"
     >
       {isRemoving ? (
         <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />

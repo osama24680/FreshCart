@@ -51,7 +51,7 @@ const RenderDesign = async () => {
                       />
                     </div>
                     <h3 className="px-2 font-medium text-gray-500">{cat.name}</h3>
-                    <p className="mt-0.5 flex items-center gap-1 px-2 pb-2 text-xs text-gray-400">
+                    <p className="mt-0.5 flex items-center gap-1 px-2 pb-2 text-xs text-gray-500">
                       <Clock className="size-3" aria-hidden="true" />
                       Coming Soon
                     </p>

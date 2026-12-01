@@ -6,7 +6,7 @@ import { Gift, Mail, Phone, Truck, User, UserPlus } from "lucide-react";
 const AnnouncementBar = () => {
   const { status } = useSession();
   return (
-    <div className="hidden bg-gray-950 text-xs text-gray-300 lg:block">
+    <aside aria-label="Store information" className="hidden bg-gray-950 text-xs text-gray-300 lg:block">
       <div className="container">
         <div className="flex h-9 items-center justify-between">
           <div className="flex items-center gap-6 text-gray-300">
@@ -63,7 +63,7 @@ const AnnouncementBar = () => {
           </div>
         </div>
       </div>
-    </div>
+    </aside>
   );
 };
 

@@ -93,7 +93,7 @@ export default function NotFound() {
         </div>
 
         <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm">
-          <p className="mb-4 text-center text-sm font-medium tracking-wider text-gray-400 uppercase">
+          <p className="mb-4 text-center text-sm font-medium tracking-wider text-gray-500 uppercase">
             Popular Destinations
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">

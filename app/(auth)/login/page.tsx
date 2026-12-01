@@ -33,9 +33,9 @@ const trust = [
 const labelClass = "text-sm font-semibold text-gray-700";
 // pl-11 leaves room for the icon inside the input
 const inputClass =
-  "h-12 rounded-xl border-2 border-gray-200 bg-white pl-11 text-base placeholder:text-gray-400 focus-visible:border-primary-500 focus-visible:ring-primary-500/20 md:text-base";
+  "h-12 rounded-xl border-2 border-gray-200 bg-white pl-11 text-base placeholder:text-gray-500 focus-visible:border-primary-500 focus-visible:ring-primary-500/20 md:text-base";
 const inputIconClass =
-  "pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-gray-400";
+  "pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-gray-500";
 const socialClass =
   "flex h-12 w-full items-center justify-center gap-3 rounded-xl border-2 border-gray-200 font-medium text-gray-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-300 hover:bg-primary-50";
 
@@ -179,7 +179,7 @@ const LoginPage = () => {
                         showPassword ? "Hide password" : "Show password"
                       }
                       aria-pressed={showPassword}
-                      className="absolute top-1/2 right-3 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+                      className="absolute top-1/2 right-3 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-600"
                     >
                       {showPassword ? (
                         <EyeOff className="size-4" />

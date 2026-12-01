@@ -57,7 +57,7 @@ const Pagination = ({ currentPage, numberOfPages, getHref }: IProps) => {
           <span
             key={`gap-${i}`}
             aria-hidden="true"
-            className="flex size-10 items-end justify-center pb-2 text-gray-400"
+            className="flex size-10 items-end justify-center pb-2 text-gray-500"
           >
             …
           </span>

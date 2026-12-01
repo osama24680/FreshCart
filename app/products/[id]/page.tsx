@@ -95,7 +95,7 @@ const RenderDesign = async ({ params }: IProps) => {
               Home
             </Link>
             <ChevronRight
-              className="mx-1.5 size-3.5 text-gray-400"
+              className="mx-1.5 size-3.5 text-gray-500"
               aria-hidden="true"
             />
           </li>
@@ -104,7 +104,7 @@ const RenderDesign = async ({ params }: IProps) => {
               {product.category.name}
             </Link>
             <ChevronRight
-              className="mx-1.5 size-3.5 text-gray-400"
+              className="mx-1.5 size-3.5 text-gray-500"
               aria-hidden="true"
             />
           </li>
@@ -112,7 +112,7 @@ const RenderDesign = async ({ params }: IProps) => {
             <li className="flex items-center text-gray-500">
               {subcategory}
               <ChevronRight
-                className="mx-1.5 size-3.5 text-gray-400"
+                className="mx-1.5 size-3.5 text-gray-500"
                 aria-hidden="true"
               />
             </li>
@@ -162,7 +162,7 @@ const RenderDesign = async ({ params }: IProps) => {
               </span>
               {salePrice && (
                 <>
-                  <span className="text-lg text-gray-400 line-through">
+                  <span className="text-lg text-gray-500 line-through">
                     {price} EGP
                   </span>
                   <span className="rounded-full bg-linear-to-r from-rose-500 to-orange-500 px-2.5 py-1 text-xs font-bold text-white">

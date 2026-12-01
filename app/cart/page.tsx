@@ -87,7 +87,7 @@ const CartItem = ({ item }: { item: ICartItem }) => {
             {product.category.name}
           </span>
           {/* Short readable code from the id, like the SKU in Figma */}
-          <span className="text-gray-400">
+          <span className="text-gray-500">
             SKU: {product._id.slice(-6).toUpperCase()}
           </span>
         </div>
@@ -96,7 +96,7 @@ const CartItem = ({ item }: { item: ICartItem }) => {
           <span className="text-lg font-bold text-primary-600">
             {formatPrice(price)} EGP
           </span>
-          <span className="text-xs text-gray-400">per unit</span>
+          <span className="text-xs text-gray-500">per unit</span>
         </p>
 
         <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-3">
@@ -110,11 +110,11 @@ const CartItem = ({ item }: { item: ICartItem }) => {
 
           <div className="flex items-center gap-3">
             <div className="text-right">
-              <span className="block text-xs text-gray-400">Total</span>
+              <span className="block text-xs text-gray-500">Total</span>
               <span className="text-xl font-bold text-gray-800">
                 {formatPrice(price * count)}
               </span>
-              <span className="ms-1 text-xs text-gray-400">EGP</span>
+              <span className="ms-1 text-xs text-gray-500">EGP</span>
             </div>
             <CartRemove productId={product._id} title={product.title} />
           </div>
@@ -207,7 +207,7 @@ const OrderSummary = ({
               <span className="text-2xl font-bold text-gray-900">
                 {formatPrice(subtotal)}
               </span>
-              <span className="ms-1 text-sm text-gray-400">EGP</span>
+              <span className="ms-1 text-sm text-gray-500">EGP</span>
             </dd>
           </div>
         </dl>

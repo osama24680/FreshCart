@@ -22,7 +22,7 @@ const SearchBar = () => {
       className="hidden max-w-xl flex-1 lg:flex"
     >
       <div className="group/search relative w-full">
-        <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-gray-400 transition-colors group-focus-within/search:text-primary-500" />
+        <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-gray-500 transition-colors group-focus-within/search:text-primary-500" />
         <input
           value={searchValue}
           onChange={(e) => setSearchValue(e.target.value)}
@@ -30,7 +30,7 @@ const SearchBar = () => {
           name="q"
           placeholder="Search for products, brands and more..."
           aria-label="Search products"
-          className="w-full h-12 rounded-xl border border-transparent bg-gray-100 pr-24 pl-11 text-sm text-gray-800 transition-all placeholder:text-gray-400 focus:border-primary-300 focus:bg-white focus:ring-4 focus:ring-primary-500/10 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+          className="w-full h-12 rounded-xl border border-transparent bg-gray-100 pr-24 pl-11 text-sm text-gray-800 transition-all placeholder:text-gray-500 focus:border-primary-300 focus:bg-white focus:ring-4 focus:ring-primary-500/10 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
         <button
           type="submit"

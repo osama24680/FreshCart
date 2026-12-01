@@ -15,7 +15,7 @@ const NewsletterForm = () => {
     return (
       <p
         role="status"
-        className="flex items-center gap-3 rounded-xl border border-primary-400/40 bg-primary-500/15 px-5 py-4 font-medium text-primary-200"
+        className="flex items-center gap-3 rounded-xl border border-primary-400/40 bg-primary-600/15 px-5 py-4 font-medium text-primary-200"
       >
         <CircleCheck className="size-5 shrink-0" aria-hidden="true" />
         Thanks! You&apos;re on the list.
@@ -37,7 +37,7 @@ const NewsletterForm = () => {
         />
         <button
           type="submit"
-          className="group flex items-center justify-center gap-3 rounded-xl bg-primary-500 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-primary-600/30 transition-all duration-300 hover:bg-primary-400 motion-safe:hover:scale-[1.02]"
+          className="group flex items-center justify-center gap-3 rounded-xl bg-primary-600 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-primary-600/30 transition-all duration-300 hover:bg-primary-700 motion-safe:hover:scale-[1.02]"
         >
           Subscribe
           <ArrowRight

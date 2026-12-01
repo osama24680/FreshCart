@@ -57,7 +57,7 @@
   --color-primary-300: #ffa58e;
   --color-primary-400: #ff7a5c;
   --color-primary-500: #ff5a36;
-  --color-primary-600: #e03c18;
+  --color-primary-600: #d63616; /* was #e03c18: 4.35:1 on white, now 4.77:1 */
   --color-primary-700: #bb2f10;
   --color-primary-800: #982912;
   --color-primary-900: #7d2614;

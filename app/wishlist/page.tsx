@@ -39,7 +39,7 @@ const ProductInfo = ({ product }: { product: IProduct }) => (
       <span className="line-clamp-2 font-medium text-gray-800 transition-colors group-hover/item:text-primary-700">
         {product.title}
       </span>
-      <span className="mt-0.5 block text-sm text-gray-400">
+      <span className="mt-0.5 block text-sm text-gray-500">
         {product.category.name}
       </span>
     </span>
@@ -52,7 +52,7 @@ const Price = ({ product }: { product: IProduct }) => (
       {(product.priceAfterDiscount ?? product.price).toLocaleString()} EGP
     </span>
     {product.priceAfterDiscount && (
-      <span className="text-xs text-gray-400 line-through">
+      <span className="text-xs text-gray-500 line-through">
         {product.price.toLocaleString()} EGP
       </span>
     )}

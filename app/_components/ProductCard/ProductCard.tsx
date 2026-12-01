@@ -69,7 +69,7 @@ const ProductCard = ({ product, inWishlist = false }: IProps) => {
 
       <div className="flex flex-1 flex-col px-2 pt-3 pb-2 sm:px-3">
         <div className="mb-1.5 flex items-center justify-between gap-2">
-          <p className="truncate text-[11px] font-semibold tracking-wider text-gray-400 uppercase">
+          <p className="truncate text-[11px] font-semibold tracking-wider text-gray-500 uppercase">
             {product.category.name}
           </p>
           <span className="flex shrink-0 items-center gap-1 text-xs text-gray-500">
@@ -77,7 +77,7 @@ const ProductCard = ({ product, inWishlist = false }: IProps) => {
             <span className="font-semibold text-gray-700">
               {product.ratingsAverage}
             </span>
-            <span className="text-gray-400">({product.ratingsQuantity})</span>
+            <span className="text-gray-500">({product.ratingsQuantity})</span>
           </span>
         </div>
         <h3 className="mb-3 text-sm font-medium text-gray-800 sm:text-[15px]">
@@ -93,7 +93,7 @@ const ProductCard = ({ product, inWishlist = false }: IProps) => {
         <div className="mt-auto flex items-end justify-between gap-2">
           <div className="flex flex-col">
             {salePrice && (
-              <span className="text-xs text-gray-400 line-through">
+              <span className="text-xs text-gray-500 line-through">
                 {price} EGP
               </span>
             )}

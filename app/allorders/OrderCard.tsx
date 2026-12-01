@@ -101,7 +101,7 @@ const OrderCard = ({ order, defaultOpen = false }: IProps) => {
           </span>
 
           <h2 className="mt-1.5 text-lg font-bold text-gray-800">
-            <span className="text-gray-400">#</span> {order.id}
+            <span className="text-gray-500">#</span> {order.id}
           </h2>
 
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
@@ -125,7 +125,7 @@ const OrderCard = ({ order, defaultOpen = false }: IProps) => {
             <span className="text-2xl font-bold text-gray-900">
               {order.totalOrderPrice.toLocaleString()}
             </span>
-            <span className="ms-1 text-sm text-gray-400">EGP</span>
+            <span className="ms-1 text-sm text-gray-500">EGP</span>
           </p>
         </div>
 
@@ -215,7 +215,7 @@ const OrderCard = ({ order, defaultOpen = false }: IProps) => {
                     <span className="block font-bold text-gray-800">
                       {(item.count * item.price).toLocaleString()}
                     </span>
-                    <span className="text-xs text-gray-400">EGP</span>
+                    <span className="text-xs text-gray-500">EGP</span>
                   </span>
                 </li>
               ))}

@@ -62,7 +62,7 @@ const CategoriesGrid = async () => {
                 <h3 className="text-center font-bold text-gray-500">
                   {category.name}
                 </h3>
-                <p className="mt-1 text-center text-xs text-gray-400">
+                <p className="mt-1 text-center text-xs text-gray-500">
                   No products yet
                 </p>
               </div>

@@ -208,7 +208,7 @@ const AddAddress = () => {
                     </FieldLabel>
                     <div className="relative">
                       <MapPin
-                        className="pointer-events-none absolute top-4 left-4 size-4 text-gray-400"
+                        className="pointer-events-none absolute top-4 left-4 size-4 text-gray-500"
                         aria-hidden="true"
                       />
                       <textarea
@@ -218,7 +218,7 @@ const AddAddress = () => {
                         aria-invalid={fieldState.invalid}
                         placeholder="Street name, building number, floor, apartment..."
                         autoComplete="street-address"
-                        className="w-full resize-none rounded-xl border border-gray-200 bg-white py-3 pr-4 pl-11 text-base transition-colors outline-none placeholder:text-gray-400 focus-visible:border-primary-500 focus-visible:ring-3 focus-visible:ring-primary-500/20 aria-invalid:border-destructive md:text-sm"
+                        className="w-full resize-none rounded-xl border border-gray-200 bg-white py-3 pr-4 pl-11 text-base transition-colors outline-none placeholder:text-gray-500 focus-visible:border-primary-500 focus-visible:ring-3 focus-visible:ring-primary-500/20 aria-invalid:border-destructive md:text-sm"
                       />
                     </div>
                     {fieldState.invalid && (

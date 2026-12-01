@@ -139,7 +139,7 @@ const ProfileForm = ({ name, email, userId }: IProps) => {
               <Field data-invalid={fieldState.invalid} className="gap-2">
                 <FieldLabel htmlFor={field.name} className={labelClass}>
                   Phone Number{" "}
-                  <span className="font-normal text-gray-400">
+                  <span className="font-normal text-gray-500">
                     (leave empty to keep it)
                   </span>
                 </FieldLabel>

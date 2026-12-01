@@ -32,7 +32,7 @@ const rows: IRow[] = [
           {finalPrice(item).toLocaleString()} EGP
         </span>
         {item.priceAfterDiscount && (
-          <span className="ms-2 text-xs text-gray-400 line-through">
+          <span className="ms-2 text-xs text-gray-500 line-through">
             {item.price.toLocaleString()}
           </span>
         )}
@@ -48,7 +48,7 @@ const rows: IRow[] = [
           -{discountOf(item)}%
         </span>
       ) : (
-        <span className="text-gray-400">—</span>
+        <span className="text-gray-500">—</span>
       ),
     score: discountOf,
   },
@@ -163,7 +163,7 @@ const CompareTable = () => {
 
           <thead>
             <tr>
-              <th className="sticky left-0 z-10 bg-white p-4 text-left align-bottom text-xs font-semibold tracking-wide text-gray-400 uppercase">
+              <th className="sticky left-0 z-10 bg-white p-4 text-left align-bottom text-xs font-semibold tracking-wide text-gray-500 uppercase">
                 Product
               </th>
               {items.map((item, i) => (

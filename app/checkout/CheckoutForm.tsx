@@ -58,9 +58,9 @@ const cardHeaderClass =
 const labelClass = "text-sm font-medium text-gray-700";
 const inputWrapClass = "relative";
 const inputIconClass =
-  "pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-gray-400";
+  "pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-gray-500";
 const inputClass =
-  "h-12 rounded-xl border-gray-200 bg-white pl-11 text-base placeholder:text-gray-400 focus-visible:border-primary-500 focus-visible:ring-primary-500/20 md:text-sm";
+  "h-12 rounded-xl border-gray-200 bg-white pl-11 text-base placeholder:text-gray-500 focus-visible:border-primary-500 focus-visible:ring-primary-500/20 md:text-sm";
 // A selectable card: green border + tint when chosen
 const optionClass = (selected: boolean) =>
   cn(
@@ -208,7 +208,7 @@ const CheckoutForm = ({ cartId, addresses, items, subtotal }: IProps) => {
                         <span className="block truncate text-sm text-gray-500">
                           {address.details}
                         </span>
-                        <span className="mt-1 flex flex-wrap gap-3 text-xs text-gray-400">
+                        <span className="mt-1 flex flex-wrap gap-3 text-xs text-gray-500">
                           <span className="flex items-center gap-1">
                             <Phone className="size-3" aria-hidden="true" />
                             {address.phone}
@@ -301,7 +301,7 @@ const CheckoutForm = ({ cartId, addresses, items, subtotal }: IProps) => {
                   </FieldLabel>
                   <div className={inputWrapClass}>
                     <MapPin
-                      className="pointer-events-none absolute top-4 left-4 size-4 text-gray-400"
+                      className="pointer-events-none absolute top-4 left-4 size-4 text-gray-500"
                       aria-hidden="true"
                     />
                     <textarea
@@ -311,7 +311,7 @@ const CheckoutForm = ({ cartId, addresses, items, subtotal }: IProps) => {
                       aria-invalid={fieldState.invalid}
                       placeholder="Street name, building number, floor, apartment..."
                       autoComplete="street-address"
-                      className="w-full resize-none rounded-xl border border-gray-200 bg-white py-3 pr-4 pl-11 text-base transition-colors outline-none placeholder:text-gray-400 focus-visible:border-primary-500 focus-visible:ring-3 focus-visible:ring-primary-500/20 aria-invalid:border-destructive md:text-sm"
+                      className="w-full resize-none rounded-xl border border-gray-200 bg-white py-3 pr-4 pl-11 text-base transition-colors outline-none placeholder:text-gray-500 focus-visible:border-primary-500 focus-visible:ring-3 focus-visible:ring-primary-500/20 aria-invalid:border-destructive md:text-sm"
                     />
                   </div>
                   {fieldState.invalid && (
@@ -341,7 +341,7 @@ const CheckoutForm = ({ cartId, addresses, items, subtotal }: IProps) => {
                       autoComplete="tel-national"
                       className={`${inputClass} pr-36`}
                     />
-                    <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-xs text-gray-400">
+                    <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-xs text-gray-500">
                       Egyptian numbers only
                     </span>
                   </div>
@@ -517,7 +517,7 @@ const CheckoutForm = ({ cartId, addresses, items, subtotal }: IProps) => {
                 <span className="text-2xl font-bold text-primary-600">
                   {subtotal.toLocaleString()}
                 </span>
-                <span className="ms-1 text-sm text-gray-400">EGP</span>
+                <span className="ms-1 text-sm text-gray-500">EGP</span>
               </dd>
             </div>
           </dl>

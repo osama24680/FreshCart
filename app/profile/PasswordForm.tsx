@@ -127,7 +127,7 @@ const PasswordForm = () => {
                         }
                         aria-label={shown ? "Hide password" : "Show password"}
                         aria-pressed={shown}
-                        className="absolute top-1/2 right-3 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+                        className="absolute top-1/2 right-3 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-600"
                       >
                         {shown ? (
                           <EyeOff className="size-4" />

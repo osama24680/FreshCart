@@ -289,7 +289,7 @@ const ProductFilters = ({
             {brands.length > 8 && (
               <div className="relative mb-2">
                 <Search
-                  className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-gray-400"
+                  className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-gray-500"
                   aria-hidden="true"
                 />
                 <input
@@ -315,7 +315,7 @@ const ProductFilters = ({
                 />
               ))}
               {!shownBrands.length && (
-                <p className="px-2 py-1.5 text-sm text-gray-400">
+                <p className="px-2 py-1.5 text-sm text-gray-500">
                   No brand found
                 </p>
               )}
