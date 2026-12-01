@@ -33,7 +33,7 @@ const Navbar = () => {
         aria-hidden="true"
         className="absolute inset-0 -z-10 border-b border-gray-200/70 bg-white/90 backdrop-blur-md supports-backdrop-filter:bg-white/80"
       />
-      <div className="container">
+      <div className="w-full px-4 sm:px-6 lg:px-10">
         <div className="flex h-16 items-center justify-between gap-4 lg:h-20 lg:gap-10">
           <Link href="/" aria-label="Vendora home" className="shrink-0">
             <Logo />
@@ -95,7 +95,7 @@ const Navbar = () => {
 
       {/* Tier 2: navigation rail (desktop) */}
       <div className="hidden border-t border-gray-100 xl:block">
-        <div className="container flex h-12 items-center justify-between">
+        <div className="flex h-12 w-full items-center justify-between px-4 sm:px-6 lg:px-10">
           <nav className="flex items-center gap-2" aria-label="Main">
             {navLinks.map((link) =>
               link.label === "Categories" ? (

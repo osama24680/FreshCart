@@ -7,7 +7,7 @@ const AnnouncementBar = () => {
   const { status } = useSession();
   return (
     <aside aria-label="Store information" className="hidden bg-gray-950 text-xs text-gray-300 lg:block">
-      <div className="container">
+      <div className="w-full px-4 sm:px-6 lg:px-10">
         <div className="flex h-9 items-center justify-between">
           <div className="flex items-center gap-6 text-gray-300">
             <span className="flex items-center gap-2">

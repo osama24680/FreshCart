@@ -69,7 +69,7 @@ const ProductCard = ({ product, inWishlist = false }: IProps) => {
 
       <div className="flex flex-1 flex-col px-2 pt-3 pb-2 sm:px-3">
         <div className="mb-1.5 flex items-center justify-between gap-2">
-          <p className="truncate text-[11px] font-semibold tracking-wider text-gray-500 uppercase">
+          <p className="truncate text-xs font-medium text-gray-500">
             {product.category.name}
           </p>
           <span className="flex shrink-0 items-center gap-1 text-xs text-gray-500">

@@ -2,17 +2,13 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { sectionHeadingProps } from "@/interfaces";
 
-// Vendora heading: a small coral "eyebrow" line, then a big two-tone title
+// Section heading: the title in one colour, with an optional "view all" link
 const SectionHeading = ({ title, highlight, link }: sectionHeadingProps) => {
   return (
     <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-      <div className="group/heading">
-        <span className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-primary-600 uppercase">
-          <span className="h-px w-6 bg-primary-500 transition-all duration-300 group-hover/heading:w-10" />
-          Vendora picks
-        </span>
+      <div>
         <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">
-          {title} <span className="text-gray-500">{highlight}</span>
+          {title} {highlight}
         </h2>
       </div>
 

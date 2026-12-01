@@ -85,7 +85,7 @@
   --shadow-lift: 0 2px 4px rgb(15 20 38 / 0.04), 0 24px 48px -20px rgb(15 20 38 / 0.25);
 
   /* Layout: a wider page with fluid side padding */
-  --container-page: 84rem;
+  --container-page: 96rem;
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-progress: progress var(--slide-duration, 6s) linear forwards;
@@ -140,7 +140,7 @@
   }
 }
 
-/* The page grid: every "container" is now 1344px wide with fluid gutters
+/* The page grid: every "container" is now 1536px wide with fluid gutters
    (16px on phones up to 40px on big screens). */
 @utility container {
   width: 100%;
